@@ -37,7 +37,7 @@ source=(
   "icon.png::https://raw.githubusercontent.com/RbtSwift/Pad2PS-Controller/v${pkgver}/desktop/icon.png"
 )
 sha256sums=(
-  '5ed93482f15919eecee4a592275e5032900ac3f0acd119e5d0ceb1b1c5544404'
+  'c735b5c50dee30f47530fda71a2625cfe26714687b78edefb092e229ccc9efb7'
   '03487273265fe9acd99b2783c1ce2ae894d750497aa647ef80a43ff0290d34f0'
   'c7a00744076ded68233a59c3a211b7440ef3bce3293eec4c9baf3d3e43786da6'
 )

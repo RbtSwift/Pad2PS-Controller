@@ -18,7 +18,7 @@ parts:
     plugin: nil
     source: https://github.com/RbtSwift/Pad2PS-Controller/releases/download/v1.0.7/Pad2PS-1.0.7-x86_64.tar.gz
     source-type: tar
-    source-checksum: sha256/5ed93482f15919eecee4a592275e5032900ac3f0acd119e5d0ceb1b1c5544404
+    source-checksum: sha256/c735b5c50dee30f47530fda71a2625cfe26714687b78edefb092e229ccc9efb7
     override-build: |
       install -d "$CRAFT_PART_INSTALL/opt/Pad2PS"
       cp -a linux-unpacked/. "$CRAFT_PART_INSTALL/opt/Pad2PS/"
