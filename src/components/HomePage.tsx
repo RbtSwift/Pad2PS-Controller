@@ -30,14 +30,14 @@ const COPY = {
     heroEyebrow: 'Ecossistema Pad2PS · Gratuito & Código Aberto',
     heroTitle: 'Seus controles, sua biblioteca e seus dispositivos conectados.',
     heroSubtitle:
-      'O Pad2PS é um ecossistema gratuito e open-source que reúne tradutor visual e testador de controles, launcher estilo console e ponte local entre PC e Android.',
+      'O Pad2PS é um ecossistema gratuito e open-source que reúne tradutor visual e testador de controles, launcher estilo console, ponte local entre PC e Android e um dock completo para GNOME.',
     heroPrimaryCta: 'Testar Controle Online',
     heroSecondaryCta: 'Explorar Aplicativos',
-    triadTitle: 'Três módulos integrados',
+    triadTitle: 'Quatro módulos integrados',
     appsEyebrow: 'Suíte Oficial',
-    appsTitle: 'Três ferramentas criadas para jogar sem fricção',
+    appsTitle: 'Quatro ferramentas criadas para jogar sem fricção',
     appsSubtitle:
-      'Use diretamente no navegador ou baixe os aplicativos nativos para Linux, Windows e Android.',
+      'Use o testador direto no navegador ou baixe os aplicativos nativos para Linux, Windows e Android — incluindo o dock para GNOME.',
     platformsLabel: 'Compatibilidade',
     githubRepo: 'Repositório GitHub',
     supportEyebrow: 'Suporte & Comunidade',
@@ -78,14 +78,14 @@ const COPY = {
     heroEyebrow: 'Pad2PS Ecosystem · Free & Open Source',
     heroTitle: 'Your controllers, game library, and devices working together.',
     heroSubtitle:
-      'Pad2PS is a free, open-source ecosystem uniting a real-time controller translator and tester, a console-style game launcher, and a local PC-to-Android bridge.',
+      'Pad2PS is a free, open-source ecosystem uniting a real-time controller translator and tester, a console-style game launcher, a local PC-to-Android bridge, and a complete GNOME desktop dock.',
     heroPrimaryCta: 'Test Controller Online',
     heroSecondaryCta: 'Explore Apps',
-    triadTitle: 'Three connected tools',
+    triadTitle: 'Four connected tools',
     appsEyebrow: 'Official Suite',
-    appsTitle: 'Three focused applications built for effortless gaming',
+    appsTitle: 'Four focused applications built for effortless gaming',
     appsSubtitle:
-      'Run the controller tester straight in your browser or download native builds for Linux, Windows, and Android.',
+      'Run the controller tester straight in your browser or download native builds for Linux, Windows, and Android — including the GNOME dock.',
     platformsLabel: 'Platforms',
     githubRepo: 'GitHub Repository',
     supportEyebrow: 'Support & Community',
@@ -124,9 +124,15 @@ const COPY = {
   },
 } as const;
 
+const APP_ICONS: Record<EcosystemAppId, {source: string; name: string}> = {
+  controller: {source: '/logos/controller-logo.svg', name: 'Pad2PS Controller'},
+  launcher: {source: '/logos/launcher-logo.png', name: 'Pad2PS Launcher'},
+  connect: {source: '/logos/connect-logo.svg', name: 'Pad2PS Connect'},
+  dock: {source: '/logos/dock.svg', name: 'Pad2PS Dock'},
+};
+
 function renderAppIcon(id: EcosystemAppId) {
-  const source = id === 'controller' ? '/logos/controller-logo.svg' : id === 'launcher' ? '/logos/launcher-logo.png' : '/logos/connect-logo.svg';
-  const name = id === 'controller' ? 'Pad2PS Controller' : id === 'launcher' ? 'Pad2PS Launcher' : 'Pad2PS Connect';
+  const {source, name} = APP_ICONS[id];
   return (
     <img
       src={source}
@@ -231,6 +237,10 @@ export function HomePage({lang, onChangeLang, onNavigate}: HomePageProps) {
                       num: '03',
                       app: ECOSYSTEM_APPS.connect,
                     },
+                    {
+                      num: '04',
+                      app: ECOSYSTEM_APPS.dock,
+                    },
                   ].map(({num, app}) => (
                     <a
                       key={app.id}
@@ -277,7 +287,7 @@ export function HomePage({lang, onChangeLang, onNavigate}: HomePageProps) {
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {ECOSYSTEM_LIST.map((app) => (
               <article
                 key={app.id}
@@ -582,6 +592,13 @@ export function HomePage({lang, onChangeLang, onNavigate}: HomePageProps) {
               className="hover:text-white transition-colors"
             >
               Connect
+            </a>
+            <a
+              href="/dock"
+              onClick={(e) => handleRouteClick(e, '/dock')}
+              className="hover:text-white transition-colors"
+            >
+              Dock
             </a>
             <a
               href="/contato-e-suporte"

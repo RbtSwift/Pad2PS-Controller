@@ -113,6 +113,17 @@ export function PortalNavbar({
           >
             Connect
           </a>
+          <a
+            href="/dock"
+            onClick={(e) => handleLink(e, '/dock')}
+            className={`whitespace-nowrap transition-colors ${
+              currentPath === '/dock'
+                ? 'text-[#F472B6] font-semibold'
+                : 'hover:text-white'
+            }`}
+          >
+            Dock
+          </a>
         </nav>
 
         {/* Right: Language switch + Primary CTA */}
@@ -190,6 +201,13 @@ export function PortalNavbar({
               className="rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2 text-zinc-300 hover:text-white"
             >
               Pad2PS Connect
+            </a>
+            <a
+              href="/dock"
+              onClick={(e) => handleLink(e, '/dock')}
+              className="rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2 text-zinc-300 hover:text-white"
+            >
+              Pad2PS Dock
             </a>
           </div>
           <a

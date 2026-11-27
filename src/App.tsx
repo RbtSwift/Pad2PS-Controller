@@ -24,6 +24,7 @@ import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {ComboHistoryBar} from './components/ComboHistoryBar';
 import {ComboLibraryDrawer} from './components/ComboLibraryDrawer';
 import {ContactPage} from './components/ContactPage';
+import {DockPage} from './components/DockPage';
 import {ControllerNameEditor} from './components/ControllerNameEditor';
 import {DiagnosticsModal} from './components/DiagnosticsModal';
 import {DualShock2SVG} from './components/DualShock2SVG';
@@ -91,6 +92,7 @@ const REMAP_STORAGE_KEY = 'pad2ps:button-remap';
 const CONTROLLER_ROUTE = '/controller';
 const LAUNCHER_ROUTE = '/launcher';
 const CONNECT_ROUTE = '/connect';
+const DOCK_ROUTE = '/dock';
 const TERMS_ROUTE = '/termos-de-uso';
 const CONTACT_ROUTE = '/contato-e-suporte';
 
@@ -2087,6 +2089,11 @@ function AppRouter() {
         lang === 'en'
           ? 'Pad2PS Connect — Local PC & Android Integration'
           : 'Pad2PS Connect — Integração Local PC e Android';
+    } else if (!isNativeApp && normalizedPath === DOCK_ROUTE) {
+      document.title =
+        lang === 'en'
+          ? 'Pad2PS Dock — Modular GNOME Shell Dock'
+          : 'Pad2PS Dock — Dock Modular para GNOME Shell';
     } else if (isNativeApp || normalizedPath === CONTROLLER_ROUTE) {
       document.title =
         lang === 'en'
@@ -2172,6 +2179,14 @@ function AppRouter() {
     content = (
       <ProductPage
         productId="connect"
+        lang={lang}
+        onChangeLang={setLang}
+        onNavigate={navigateTo}
+      />
+    );
+  } else if (normalizedPath === DOCK_ROUTE) {
+    content = (
+      <DockPage
         lang={lang}
         onChangeLang={setLang}
         onNavigate={navigateTo}

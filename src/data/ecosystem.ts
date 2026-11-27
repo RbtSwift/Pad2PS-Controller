@@ -1,6 +1,6 @@
 import type {AppLanguage} from './i18n';
 
-export type EcosystemAppId = 'controller' | 'launcher' | 'connect';
+export type EcosystemAppId = 'controller' | 'launcher' | 'connect' | 'dock';
 
 export interface EcosystemFeature {
   title: string;
@@ -9,7 +9,7 @@ export interface EcosystemFeature {
 
 export interface EcosystemAppMeta {
   id: EcosystemAppId;
-  route: '/controller' | '/launcher' | '/connect';
+  route: '/controller' | '/launcher' | '/connect' | '/dock';
   name: string;
   repo: `RbtSwift/${string}`;
   repoUrl: string;
@@ -241,10 +241,80 @@ export const ECOSYSTEM_APPS: Record<EcosystemAppId, EcosystemAppMeta> = {
       ],
     },
   },
+  dock: {
+    id: 'dock',
+    route: '/dock',
+    name: 'Pad2PS Dock',
+    repo: 'RbtSwift/Pad2PS-Dock',
+    repoUrl: 'https://github.com/RbtSwift/Pad2PS-Dock',
+    releasesUrl: 'https://github.com/RbtSwift/Pad2PS-Dock/releases',
+    issuesUrl: 'https://github.com/RbtSwift/Pad2PS-Dock/issues',
+    obtainiumUrl: '',
+    platforms: ['Linux', 'GNOME'],
+    badge: {
+      pt: 'Dock & Menu',
+      en: 'Dock & Menu',
+    },
+    tagline: {
+      pt: 'Dock modular para GNOME Shell com menus no estilo Windows, macOS e GNOME.',
+      en: 'Modular GNOME Shell dock with Windows, macOS and GNOME style menus.',
+    },
+    summary: {
+      pt: 'Dock para GNOME com modo flutuante ou barra completa, quatro estilos de menu de aplicativos e suporte nativo a temas de ícones como o Reversal.',
+      en: 'GNOME dock with floating or full-bar modes, four applications-menu styles, and native support for icon themes such as Reversal.',
+    },
+    description: {
+      pt: 'Substitua a barra de favoritos por uma dock com cantos arredondados, ocultação inteligente, relógio, controles rápidos e pré-visualizações de janelas — tudo configurável em GTK4 com tradução PT-BR e EN.',
+      en: 'Replace the favourites bar with a dock featuring rounded corners, intelligent hide, clock, quick settings and live window previews — fully configurable in GTK4 with PT-BR and EN translations.',
+    },
+    ctaLabel: {
+      pt: 'Conhecer o Dock',
+      en: 'Explore Dock',
+    },
+    features: {
+      pt: [
+        {
+          title: 'Dois Modos de Barra com Troca Instantânea',
+          description: 'Ilha flutuante com cantos arredondados ou barra completa na borda escolhida, com relógio, controles rápidos e indicadores de janela ativa.',
+        },
+        {
+          title: 'Quatro Presets de Menu de Aplicativos',
+          description: 'Windows 7, Windows 10, Windows 11 e GNOME/iOS com busca, pastas automáticas por categoria e seção de recomendados.',
+        },
+        {
+          title: 'Ícones do Tema Ativo e Reversal',
+          description: 'Resolução dinâmica via St.IconTheme, atualização instantânea em changed::icon-theme e enquadramento circular opcional para apps sem ícone próprio.',
+        },
+        {
+          title: 'Preferências GTK4, Intellihide e Pré-visualizações',
+          description: 'Cores, opacidade, raio, tamanho, posição, agrupamento de janelas e miniaturas ao vivo ao passar o mouse, em PT-BR e EN.',
+        },
+      ],
+      en: [
+        {
+          title: 'Two Bar Modes, Switched Instantly',
+          description: 'Rounded floating island or a full bar on the chosen edge, complete with clock, quick settings and active-window indicators.',
+        },
+        {
+          title: 'Four Applications-Menu Presets',
+          description: 'Windows 7, Windows 10, Windows 11 and GNOME/iOS with search, automatic category folders and a recommended section.',
+        },
+        {
+          title: 'Active Theme Icons & Reversal',
+          description: 'Dynamic resolution through St.IconTheme, instant refresh on changed::icon-theme and optional circular framing for apps without their own icon.',
+        },
+        {
+          title: 'GTK4 Preferences, Intellihide & Previews',
+          description: 'Colours, opacity, radius, size, edge, window grouping and live hover thumbnails, in PT-BR and EN.',
+        },
+      ],
+    },
+  },
 };
 
 export const ECOSYSTEM_LIST: EcosystemAppMeta[] = [
   ECOSYSTEM_APPS.controller,
   ECOSYSTEM_APPS.launcher,
   ECOSYSTEM_APPS.connect,
+  ECOSYSTEM_APPS.dock,
 ];
