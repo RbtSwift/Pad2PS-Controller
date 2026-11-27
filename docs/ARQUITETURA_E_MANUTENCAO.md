@@ -106,6 +106,7 @@ O `MANUAL_EMPACOTAMENTO.md` contém instruções anteriores ao fluxo de dispatch
 
 ## Rotina de manutenção
 
+- **Política de release:** toda alteração entregue ao usuário termina em uma release nova, por menor que seja. Ele só percebe a atualização (Obtainium, verificador in-app, APT) pela existência de uma nova tag com assets. Fluxo: bump (`package.json`, `desktop`, `android`, `versionCode`, metainfo, Snap/AUR), notas em PT-BR e EN em `RELEASE_NOTES.md`, build de todas as plataformas, `gh release create` com os assets e push da tag.
 - Antes de uma release, alinhe as versões nos manifests relevantes e em `android/android/app/build.gradle`; não faça substituição global de números de versão em lockfiles.
 - Compile/teste cada plataforma em seu ambiente, valide assinaturas e confira nome, conteúdo e SHA-256 dos assets.
 - Atualize `desktop/io.github.rbtswift.Pad2PS.metainfo.xml`, `RELEASE_NOTES.md`, os changelogs Fastlane e os metadados externos necessários.
