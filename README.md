@@ -57,6 +57,17 @@ A assinatura Android usa a keystore oficial do ecossistema (`CN=Pad2PS Admin`). 
 `signing.properties` na raiz do repositório (permissão `600`, ignorado pelo Git) ou nas variáveis
 `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`.
 
+### 🖥️ Atualizar o app instalado no PC
+
+No PC, o app roda como **Flatpak de usuário** (`io.github.rbtswift.Pad2PS`, sem `sudo` e sem AppImage).
+Depois de cada release, atualize por aqui (usa o bundle mais recente em `artifacts/`, ou baixa da última
+release com `--download`):
+
+```bash
+scripts/update-local-app.sh              # instala/atualiza o Flatpak de usuário
+scripts/update-local-app.sh --download   # busca o .flatpak da última release no GitHub
+```
+
 ## 📚 Guias do projeto
 
 - [`docs/ARQUITETURA_E_MANUTENCAO.md`](docs/ARQUITETURA_E_MANUTENCAO.md) — mapa do código, rotas do portal, invariantes e rotina de manutenção.
@@ -109,6 +120,17 @@ cd android && ./gradlew assembleRelease bundleRelease
 Android releases are signed with the shared ecosystem keystore (`CN=Pad2PS Admin`); credentials are read
 from the git-ignored `signing.properties` at the repository root or from the
 `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD` environment variables.
+
+### 🖥️ Updating the installed desktop app
+
+On the PC the app runs as a **user Flatpak** (`io.github.rbtswift.Pad2PS`, no `sudo`, no AppImage).
+After every release, refresh it here (uses the newest bundle in `artifacts/`, or downloads from the
+latest release with `--download`):
+
+```bash
+scripts/update-local-app.sh              # installs/updates the user Flatpak
+scripts/update-local-app.sh --download   # fetches the latest release .flatpak from GitHub
+```
 
 ## 📚 Guides
 
