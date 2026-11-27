@@ -24,5 +24,13 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["dist"]
+  "exclude": [
+    "dist",
+    "desktop/dist",
+    "desktop/release",
+    "desktop/flatpak_build",
+    "desktop/flatpak_repo",
+    "android/android/build",
+    "android/android/app/build"
+  ]
 }

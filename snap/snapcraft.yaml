@@ -1,9 +1,9 @@
 name: pad2ps
 base: core24
 version: '1.0.6'
-summary: Tradutor visual e diagnosticador de controles
+summary: Pad2PS Controller — tradutor visual e diagnosticador de controles
 description: |
-  Pad2PS traduz entradas de controles em tempo real e oferece ferramentas de
+  Pad2PS Controller traduz entradas de controles em tempo real e oferece ferramentas de
   diagnóstico para controles PlayStation, Xbox e Switch, incluindo leitura de
   bateria.
 grade: stable
@@ -16,7 +16,7 @@ platforms:
 parts:
   pad2ps:
     plugin: nil
-    source: https://github.com/RbtSwift/Pad2PS/releases/download/v1.0.6/Pad2PS-1.0.6-x86_64.tar.gz
+    source: https://github.com/RbtSwift/Pad2PS-Controller/releases/download/v1.0.6/Pad2PS-1.0.6-x86_64.tar.gz
     source-type: tar
     source-checksum: sha256/a3d1e65204090647ca4d6a3560cb51af3dfec231f8c535898c149d926f3efef8
     override-build: |

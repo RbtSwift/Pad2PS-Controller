@@ -1,6 +1,6 @@
-# Lojas, distribuição e pendências do Pad2PS
+# Lojas, distribuição e pendências do Pad2PS Controller
 
-**Escopo e data da verificação:** repositório `RbtSwift/Pad2PS`, versão de código/release `1.0.6`, consulta em 21/11/2026. A presença de arquivos neste repositório comprova preparação local, não uma publicação em loja. Estado de contas, credenciais e aprovação de lojas é externo.
+**Escopo e data da verificação:** repositório `RbtSwift/Pad2PS-Controller`, versão de código/release `1.0.6`, consulta em 21/11/2026. A presença de arquivos neste repositório comprova preparação local, não uma publicação em loja. Estado de contas, credenciais e aprovação de lojas é externo.
 
 ## Estado resumido dos canais
 
@@ -10,7 +10,7 @@
 | Flathub | Manifesto e metadados AppStream existem; não há submissão ou publicação automatizada. A URL pública da aplicação retornou 404 na consulta. | `desktop/io.github.rbtswift.Pad2PS.yml`, `desktop/io.github.rbtswift.Pad2PS.metainfo.xml`, `desktop/io.github.rbtswift.Pad2PS.desktop`, `desktop/icon.png` e `desktop/icon-256.png`. | Criar/submeter a receita ao Flathub e acompanhar revisão; manter URL/SHA do tarball e metadados atualizados. |
 | Snap Store | Manifesto e workflow de build/publicação existem. `https://snapcraft.io/pad2ps` retornou 404 na consulta; portanto a listagem pública não foi localizada. | `snap/snapcraft.yaml`, `snap/launch`, `.github/workflows/publish-stores.yml`. | Criar/confirmar a aplicação na Snap Store e configurar `SNAPCRAFT_STORE_CREDENTIALS`; acompanhar a publicação no canal `stable`. |
 | AUR | `PKGBUILD`, `.SRCINFO` e automação existem. A consulta RPC do AUR para `pad2ps` retornou zero resultados. | `PKGBUILD`, `.SRCINFO`, `.github/workflows/publish-stores.yml`. | Criar o pacote inicial no AUR; configurar `AUR_SSH_PRIVATE_KEY` e `AUR_KNOWN_HOSTS`; depois validar os pushes automáticos. |
-| Obtainium | O README e o rodapé do site oferecem link para adicionar o repositório GitHub. Não há workflow nem manifesto específico do Obtainium. | Link no `README.md` e em `src/components/SiteFooter.tsx`; fonte de atualização: GitHub Releases `RbtSwift/Pad2PS`. | Em cada release, anexar APK de release assinado e confirmar que o Obtainium reconhece o asset/tag. |
+| Obtainium | O README e o rodapé do site oferecem link para adicionar o repositório GitHub. Não há workflow nem manifesto específico do Obtainium. | Link no `README.md` e em `src/components/SiteFooter.tsx`; fonte de atualização: GitHub Releases `RbtSwift/Pad2PS-Controller`. | Em cada release, anexar APK de release assinado e confirmar que o Obtainium reconhece o asset/tag. |
 | Site oficial | `https://www.pad2ps.com.br` respondeu e é o domínio canônico declarado pelo projeto. A API do site obtém as releases dos dois repositórios GitHub. | `api/latest-release.ts`, `src/data/installers.ts`, `src/components/InstallAppModal.tsx`, `src/components/SiteFooter.tsx`, `src/utils/updateChecker.ts`, `vercel.json`. | Confirmar a publicação Vercel após mudanças de conteúdo/código; validar os links e os assets da release. O deploy e as credenciais do projeto são externos a este repositório. |
 
 As consultas às páginas públicas do Google Play, Flathub e Snap e à API do AUR foram feitas em 21/11/2026. Uma resposta 404/ausência de resultado é o estado observado nessa data, não uma garantia de que o serviço nunca tenha tido ou não venha a ter uma listagem.
@@ -47,7 +47,7 @@ O job é disparado pelo evento `release.published` e também pelo `workflow_disp
 Depois de criar/confirmar o pacote e configurar as credenciais no repositório, uma release publicada inicia a publicação automaticamente. Um despacho manual também é possível:
 
 ```bash
-gh workflow run publish-stores.yml -R RbtSwift/Pad2PS --ref main -f tag=vX.Y.Z
+gh workflow run publish-stores.yml -R RbtSwift/Pad2PS-Controller --ref main -f tag=vX.Y.Z
 ```
 
 **Atenção:** esse workflow executa tanto o job Snap quanto o AUR. Não o use como teste sem intenção de publicar nos dois canais.
@@ -60,7 +60,7 @@ O push para o branch `master` exige `AUR_SSH_PRIVATE_KEY` e `AUR_KNOWN_HOSTS` co
 
 ## Obtainium
 
-O link de inclusão está no `README.md` e no `src/components/SiteFooter.tsx`; ele aponta o Obtainium para `https://github.com/RbtSwift/Pad2PS`. Não há configuração de loja nem etapa de publicação do Obtainium. A atualização depende da GitHub Release conter um APK instalável e assinado com a chave de distribuição compatível com versões anteriores.
+O link de inclusão está no `README.md` e no `src/components/SiteFooter.tsx`; ele aponta o Obtainium para `https://github.com/RbtSwift/Pad2PS-Controller`. Não há configuração de loja nem etapa de publicação do Obtainium. A atualização depende da GitHub Release conter um APK instalável e assinado com a chave de distribuição compatível com versões anteriores.
 
 **Para atualizar:** publique a release com o APK assinado, confirme no GitHub que o asset correto está anexado e teste a detecção da nova tag/versão no Obtainium. Não use AAB como substituto do APK para instalação direta.
 
@@ -77,7 +77,7 @@ O fluxo normal de `.github/workflows/release.yml` é acionado pelo push de uma t
 Para acrescentar **somente** um Flatpak a uma release existente, use o `workflow_dispatch` de `release.yml` em `main` com o input `tag`:
 
 ```bash
-gh workflow run release.yml -R RbtSwift/Pad2PS --ref main -f tag=vX.Y.Z
+gh workflow run release.yml -R RbtSwift/Pad2PS-Controller --ref main -f tag=vX.Y.Z
 ```
 
 Esse caminho faz checkout do manifesto de `main`, verifica a URL correspondente à tag e a presença de SHA-256, constrói o bundle e anexa somente o `.flatpak` (substituindo apenas esse asset se já existir). Ele não reconstrói o tarball/APK/EXE nem atualiza APT. Anexar um asset a uma release já publicada não dispara novamente `release.published`; se for necessário anunciar essa alteração no Discord, use o dispatch manual descrito abaixo.
@@ -103,17 +103,17 @@ Uma execução bem-sucedida imprime `Discord aceitou a notificação (HTTP <stat
 **Reenvio manual** para uma release já publicada:
 
 ```bash
-gh workflow run discord-changelog.yml -R RbtSwift/Pad2PS --ref main \
+gh workflow run discord-changelog.yml -R RbtSwift/Pad2PS-Controller --ref main \
   -f release_name='Pad2PS vX.Y.Z' \
   -f release_body='Notas da release em português e inglês.' \
-  -f release_url='https://github.com/RbtSwift/Pad2PS/releases/tag/vX.Y.Z'
+  -f release_url='https://github.com/RbtSwift/Pad2PS-Controller/releases/tag/vX.Y.Z'
 ```
 
 Consulte as execuções e o log sem mostrar o valor do secret:
 
 ```bash
-gh run list --workflow discord-changelog.yml -R RbtSwift/Pad2PS --limit 10
-gh run view <ID_DA_EXECUCAO> -R RbtSwift/Pad2PS --log
+gh run list --workflow discord-changelog.yml -R RbtSwift/Pad2PS-Controller --limit 10
+gh run view <ID_DA_EXECUCAO> -R RbtSwift/Pad2PS-Controller --log
 ```
 
 O recebimento HTTP 204 confirma que o endpoint aceitou o payload; a conferência no canal confirma que a mensagem está visível para a comunidade.

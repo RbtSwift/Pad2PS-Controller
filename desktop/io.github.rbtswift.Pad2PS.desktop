@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=Pad2PS
-Comment=Tradutor visual e diagnosticador de controles para PC
+Name=Pad2PS Controller
+Comment=Pad2PS Controller — tradutor visual e diagnosticador de controles para PC
 Exec=pad2ps %U
 Icon=io.github.rbtswift.Pad2PS
 Terminal=false

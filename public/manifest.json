@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Pad2PS — Guia Visual de Controle",
+  "name": "Pad2PS Controller",
   "short_name": "Pad2PS",
-  "description": "Guia visual em tempo real que traduz controles de PC/Xbox para PlayStation com biblioteca de combos, modo treino e diagnóstico.",
+  "description": "Pad2PS Controller: guia visual em tempo real que traduz controles de PC/Xbox para PlayStation com biblioteca de combos, modo treino e diagnóstico.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

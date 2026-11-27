@@ -187,7 +187,7 @@ ipcMain.handle('pad2ps:set-pip-mode', (_ev, enabled) => {
   if (Boolean(enabled)) {
     if (pipWin && !pipWin.isDestroyed()) { pipWin.focus(); return true; }
     pipWin = new BrowserWindow({
-      title: 'Pad2PS — PiP',
+      title: 'Pad2PS Controller — PiP',
       width: 430,
       height: 280,
       minWidth: 280,
@@ -210,7 +210,7 @@ ipcMain.handle('pad2ps:set-pip-mode', (_ev, enabled) => {
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    title: 'Pad2PS',
+    title: 'Pad2PS Controller',
     width: 1240,
     height: 840,
     minWidth: 320,
@@ -230,7 +230,7 @@ function createWindow() {
       return {
         action: 'allow',
         overrideBrowserWindowOptions: {
-          title: 'Pad2PS PiP',
+          title: 'Pad2PS Controller PiP',
           width: 440,
           height: 290,
           alwaysOnTop: true,

@@ -1,47 +1,123 @@
-# 🎮 Pad2PS (`v1.0.0`)
+# 🎮 Pad2PS Controller (`v1.0.6`)
 
-Tradutor visual em tempo real e suíte avançada de diagnóstico de controles para **Web**, **PC (Linux/Windows)** e **Android**.
+Tradutor visual em tempo real e suíte avançada de diagnóstico de controles para **Web**, **PC (Linux/Windows)** e **Android** — o módulo de controle do ecossistema **Pad2PS**.
 
----
-
-## ✨ Recursos Principais
-
-- **Múltiplos Layouts Interativos:** Suporte completo para **PS1**, **PS2**, **PS3**, **PSP**, **Xbox Series / PC** (botões coloridos `A/B/X/Y`, `LB/RB`, `LT/RT`, `View`, `Menu`, `Xbox`) e **Nintendo Switch Pro** (layout invertido `A/B/X/Y`, `L/R`, `ZL/ZR`, `-`, `+`, `Home`).
-- **Suíte Avançada de Diagnóstico:**
-  - **Drift & Circularidade:** Radar polar de precisão com cálculo em tempo real de erro de circularidade (%) e zona morta configurável.
-  - **Teste de Vibração (Rumble):** Testes individuais para motor forte (esquerdo), motor fraco (direito), *dual-rumble* e pulso contínuo.
-  - **Gatilhos, Polling Rate & Bouncing:** Linearidade `0%–100%` dos gatilhos, taxa de atualização em `Hz` / latência em `ms` e detecção de clique duplo involuntário (*bouncing* `< 65ms`).
-  - **Inspetor Raw de Hardware:** Visualização bruta de `B0..B17`, `Axes`, nome do dispositivo e `VID:PID`.
-- **Monitor de Bateria Integrado:** Leitura nativa do nível de bateria (%) e carregamento dos controles no **Linux** (`/sys/class/power_supply` e `upower`), **Windows** (Bluetooth/HID PnP) e **Android** (`InputDevice.getBatteryState()`).
-- **Janela Flutuante (PiP) *Always-on-Top*:** No aplicativo Desktop, fixe o diagrama compacto sempre no topo sobre qualquer jogo ou emulador.
-- **Sequência de Comandos, Treinador de Combos & Exportação PNG:** Grave sequências, exporte em PNG/TXT e baixe as logos oficiais do Pad2PS em alta resolução (`1024px`).
-
-## Download
-
-- [Adicionar Pad2PS ao Obtainium](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/RbtSwift/Pad2PS)
-- [Ver releases do Pad2PS no GitHub](https://github.com/RbtSwift/Pad2PS/releases)
+- App ID Android: `io.github.rbtswift.Pad2PS` (mantido entre versões para preservar atualizações e dados locais)
+- Web: React 19 + Vite + Tailwind CSS v4 (PWA)
+- Desktop: Electron 45 + electron-builder 26 (AppImage, `.deb`, `.rpm`, Flatpak, `Setup.exe`, `Portable.exe`)
+- Android: Capacitor 6 + plugin nativo Java (APK/AAB)
+- Repositório: <https://github.com/RbtSwift/Pad2PS-Controller>
+- Portal do ecossistema: <https://www.pad2ps.com.br>
 
 ---
 
-## 📁 Estrutura do Repositório
+## ✨ Recursos principais
+
+- **Múltiplos layouts interativos:** PS1, PS2, PS3, PSP, Xbox Series / PC e Nintendo Switch Pro.
+- **Suíte de diagnóstico:** radar polar de drift e circularidade, zona morta configurável, teste de vibração (motores forte/fracos, dual-rumble), linearidade de gatilhos, polling rate, latência e detecção de *bouncing*.
+- **Inspetor raw de hardware:** bytes `B0..B17`, eixos, nome do dispositivo e `VID:PID`.
+- **Monitor de bateria:** `/sys/class/power_supply` e `upower` no Linux, PnP/Bluetooth no Windows e `InputDevice.getBatteryState()` no Android.
+- **Janela flutuante (PiP) always-on-top** no Desktop, com seleção de Chroma Key para OBS.
+- **Treinador de combos, biblioteca de códigos e exportação** em PNG/TXT, além de gerador de configuração para DuckStation, PCSX2, RPCS3 e PPSSPP.
+
+## 📁 Estrutura do repositório
 
 ```text
-Pad2PS/
-├── src/ & public/          # Código-fonte Web principal (React 19 + Vite + Tailwind CSS v4)
-├── desktop/                # App Desktop Electron (Linux & Windows) com leitura de bateria e PiP real
-├── android/                # App Android Capacitor 6 com plugin nativo de bateria de controles
-└── .github/workflows/      # Automação de Releases multiplataforma
+src/ & public/            # Interface web (React + Vite) e assets do portal
+desktop/                  # Shell Electron, empacotamento Linux/Windows e Flatpak
+android/                  # Projeto Capacitor e app nativo Gradle
+docs/                     # Arquitetura/manutenção e guia de lojas
+api/                      # Função Vercel que lê as releases do GitHub
+.github/workflows/        # Builds multiplataforma e publicação
 ```
+
+## 📥 Download
+
+- **Obtainium:** [adicionar Pad2PS Controller](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/RbtSwift/Pad2PS-Controller)
+- **GitHub Releases:** [versão mais recente](https://github.com/RbtSwift/Pad2PS-Controller/releases)
+- Assets: `.AppImage`, `.deb`, `.rpm`, `.flatpak`, `Setup.exe`, `Portable.exe`, `Android.apk`, `Android.aab`
+
+## 🚀 Como compilar localmente
+
+```bash
+npm install
+npm run lint                 # tsc --noEmit
+npm run build                # build web em dist/
+
+cd desktop && npm install
+npm run pack:linux           # AppImage (electron-builder)
+npm run pack:win             # Setup.exe + Portable.exe
+
+cd ../android && npm install
+npm run build && npx cap sync android
+cd android && ./gradlew assembleRelease bundleRelease
+```
+
+A assinatura Android usa a keystore oficial do ecossistema (`CN=Pad2PS Admin`). As credenciais ficam em
+`signing.properties` na raiz do repositório (permissão `600`, ignorado pelo Git) ou nas variáveis
+`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`.
+
+## 📚 Guias do projeto
+
+- [`docs/ARQUITETURA_E_MANUTENCAO.md`](docs/ARQUITETURA_E_MANUTENCAO.md) — mapa do código, rotas do portal, invariantes e rotina de manutenção.
+- [`docs/GUIA_LOJAS_E_PENDENCIAS.md`](docs/GUIA_LOJAS_E_PENDENCIAS.md) — canais de distribuição, segredos esperados e pendências.
+- [`MANUAL_EMPACOTAMENTO.md`](MANUAL_EMPACOTAMENTO.md) — empacotamento passo a passo por plataforma.
+
+## 📄 Créditos e licença
+
+Desenvolvido por **Pad2PS (Ravi Rosa)** — `pad2ps@eusolravi.com.br`
+Repositório oficial: <https://github.com/RbtSwift/Pad2PS-Controller>
+Licença MIT.
 
 ---
 
-## 📄 Créditos
+# 🇺🇸 Pad2PS Controller (English)
 
-Desenvolvido por **Pad2PS (Ravi Rosa)** — `<pad2ps@eusolravi.com.br>`  
-Repositório oficial: [https://github.com/RbtSwift/Pad2PS](https://github.com/RbtSwift/Pad2PS)
+Real-time visual translator and advanced controller diagnostics suite for **Web**, **PC (Linux/Windows)**,
+and **Android** — the controller module of the **Pad2PS** ecosystem.
 
-## Website oficial
+- Android App ID: `io.github.rbtswift.Pad2PS` (kept stable so updates and local data survive)
+- Web: React 19 + Vite + Tailwind CSS v4 (PWA)
+- Desktop: Electron 45 + electron-builder 26 (AppImage, `.deb`, `.rpm`, Flatpak, `Setup.exe`, `Portable.exe`)
+- Android: Capacitor 6 + native Java plugin (APK/AAB)
+- Repository: <https://github.com/RbtSwift/Pad2PS-Controller>
+- Ecosystem portal: <https://www.pad2ps.com.br>
 
-O domínio canônico do site é `https://www.pad2ps.com.br`; o domínio `pad2ps.vercel.app` continua disponível como endereço alternativo. As funções Vercel `/api/latest-release` consultam as releases mais recentes dos repositórios Pad2PS e Pad2PS Launcher e usam cache CDN por cinco minutos com revalidação em segundo plano.
+## ✨ Highlights
 
-O formulário de contato usa uma função Vercel e Web3Forms. Configure `WEB3FORMS_ACCESS_KEY` somente nas variáveis de ambiente do projeto Vercel, com uma chave Web3Forms que encaminhe as mensagens para `contato@pad2ps.com.br`. Sem essa variável, o formulário informa que o envio não está configurado e mantém as opções de copiar o e-mail e abrir o aplicativo de e-mail.
+- **Multiple interactive layouts:** PS1, PS2, PS3, PSP, Xbox Series / PC, and Nintendo Switch Pro.
+- **Diagnostics suite:** polar drift and circularity radar, configurable deadzone, rumble tests (large/small motors, dual-rumble), trigger linearity, polling rate, latency, and button bounce detection.
+- **Raw hardware inspector:** `B0..B17` bytes, axes, device name, and `VID:PID`.
+- **Battery monitor:** `/sys/class/power_supply` and `upower` on Linux, PnP/Bluetooth on Windows, and `InputDevice.getBatteryState()` on Android.
+- **Always-on-top picture-in-picture window** on Desktop with Chroma Key presets for OBS.
+- **Combo trainer, code library, and exports** to PNG/TXT plus config generation for DuckStation, PCSX2, RPCS3, and PPSSPP.
+
+## 📥 Download
+
+- **Obtainium:** [add Pad2PS Controller](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/RbtSwift/Pad2PS-Controller)
+- **GitHub Releases:** [latest version](https://github.com/RbtSwift/Pad2PS-Controller/releases)
+
+## 🚀 Building locally
+
+```bash
+npm install && npm run lint && npm run build
+cd desktop && npm install && npm run pack:linux
+cd ../android && npm install && npm run build && npx cap sync android
+cd android && ./gradlew assembleRelease bundleRelease
+```
+
+Android releases are signed with the shared ecosystem keystore (`CN=Pad2PS Admin`); credentials are read
+from the git-ignored `signing.properties` at the repository root or from the
+`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD` environment variables.
+
+## 📚 Guides
+
+- [`docs/ARQUITETURA_E_MANUTENCAO.md`](docs/ARQUITETURA_E_MANUTENCAO.md) — code map, portal routes, invariants, and maintenance routine.
+- [`docs/GUIA_LOJAS_E_PENDENCIAS.md`](docs/GUIA_LOJAS_E_PENDENCIAS.md) — distribution channels, expected secrets, and open items.
+- [`MANUAL_EMPACOTAMENTO.md`](MANUAL_EMPACOTAMENTO.md) — step-by-step packaging per platform.
+
+## 📄 Credits and license
+
+Built by **Pad2PS (Ravi Rosa)** — `pad2ps@eusolravi.com.br`
+Official repository: <https://github.com/RbtSwift/Pad2PS-Controller>
+MIT license.

@@ -1,6 +1,6 @@
 {
   "appId": "io.github.rbtswift.Pad2PS",
-  "appName": "Pad2PS",
+  "appName": "Pad2PS Controller",
   "webDir": "../dist",
   "server": {
     "androidScheme": "https"

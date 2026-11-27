@@ -117,7 +117,7 @@ jobs:
           manifest, tag, version = sys.argv[1:]
           content = pathlib.Path(manifest).read_text()
           expected_url = (
-              f"https://github.com/RbtSwift/Pad2PS/releases/download/{tag}/"
+              f"https://github.com/RbtSwift/Pad2PS-Controller/releases/download/{tag}/"
               f"Pad2PS-{version}-x86_64.tar.gz"
           )
           if expected_url not in content or not re.search(
@@ -262,7 +262,7 @@ jobs:
           Architectures: amd64
           Components: main
           Description: Official Pad2PS APT repository
-          Changelogs: https://rbtswift.github.io/Pad2PS/apt/changelogs/@CHANGEPATH@
+          Changelogs: https://rbtswift.github.io/Pad2PS-Controller/apt/changelogs/@CHANGEPATH@
           Acquire-By-Hash: no
           SHA256:
            ${PACKAGES_SHA} ${PACKAGES_SIZE} Packages

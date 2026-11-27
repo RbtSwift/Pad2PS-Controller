@@ -15,11 +15,7 @@ import {
 } from '../hooks/useGitHubRelease';
 import {detectVisitorOS} from '../hooks/useIsInstalledApp';
 import {EcosystemDownloadsGrid} from './EcosystemDownloadsGrid';
-import {
-  Pad2PSConnectIcon,
-  Pad2PSLauncherIcon,
-  Pad2PSPortalLogo,
-} from './Pad2PSLogo';
+import {Pad2PSPortalLogo} from './Pad2PSLogo';
 import {PortalNavbar} from './PortalNavbar';
 
 interface ProductPageProps {
@@ -121,11 +117,13 @@ export function ProductPage({
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8 space-y-5">
               <div className="flex items-center gap-4">
-                {productId === 'launcher' ? (
-                  <Pad2PSLauncherIcon className="h-14 w-14 shrink-0" />
-                ) : (
-                  <Pad2PSConnectIcon className="h-14 w-14 shrink-0" />
-                )}
+                <img
+                  src={productId === 'launcher' ? '/logos/launcher-logo.png' : '/logos/connect-logo.svg'}
+                  alt={`Logo ${app.name}`}
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 shrink-0 rounded-2xl object-contain"
+                />
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#F472B6]">
                     {app.badge[lang]} · {app.platforms.join(' · ')}

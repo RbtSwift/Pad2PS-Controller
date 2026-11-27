@@ -53,7 +53,7 @@ jobs:
               data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
               headers={
                   "Content-Type": "application/json",
-                  "User-Agent": "Pad2PS-Release-Notifier/1.0 (+https://github.com/RbtSwift/Pad2PS)",
+                  "User-Agent": "Pad2PS-Release-Notifier/1.0 (+https://github.com/RbtSwift/Pad2PS-Controller)",
               },
               method="POST",
           )

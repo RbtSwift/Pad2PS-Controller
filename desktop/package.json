@@ -3,15 +3,15 @@
   "private": true,
   "version": "1.0.6",
   "main": "electron-main.cjs",
-  "description": "Tradutor visual e diagnosticador avançado de controles (PS1, PS2, PS3, PSP, Xbox e Switch)",
+  "description": "Pad2PS Controller — tradutor visual e diagnosticador avançado de controles (PS1, PS2, PS3, PSP, Xbox e Switch)",
   "author": {
     "name": "Pad2PS (Ravi Rosa)",
     "email": "pad2ps@eusolravi.com.br"
   },
-  "homepage": "https://github.com/RbtSwift/Pad2PS",
+  "homepage": "https://github.com/RbtSwift/Pad2PS-Controller",
   "repository": {
     "type": "git",
-    "url": "https://github.com/RbtSwift/Pad2PS.git"
+    "url": "https://github.com/RbtSwift/Pad2PS-Controller.git"
   },
   "scripts": {
     "prepare-web": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('../dist','dist',{recursive:true});\"",
@@ -24,7 +24,7 @@
   },
   "build": {
     "appId": "io.github.rbtswift.Pad2PS",
-    "productName": "Pad2PS",
+    "productName": "Pad2PS Controller",
     "copyright": "Copyright © 2026 Pad2PS (Ravi Rosa)",
     "directories": {
       "output": "release"
@@ -40,7 +40,7 @@
       "category": "Utility;Game",
       "vendor": "Pad2PS",
       "maintainer": "Pad2PS (Ravi Rosa) <pad2ps@eusolravi.com.br>",
-      "synopsis": "Tradutor visual e diagnosticador de controles para PC",
+      "synopsis": "Pad2PS Controller — tradutor visual e diagnosticador de controles para PC",
       "description": "Tradutor visual em tempo real e suíte de diagnóstico de controles (DualSense, DualShock, Xbox, Switch, GameSir) com leitura de bateria e janela flutuante Always-on-Top.",
       "icon": "icon.png",
       "target": [
@@ -55,7 +55,7 @@
         "nsis",
         "portable"
       ],
-      "legalTrademarks": "Pad2PS",
+      "legalTrademarks": "Pad2PS Controller",
       "signtoolOptions": {
         "publisherName": "Pad2PS"
       },

@@ -1,9 +1,9 @@
 pkgname=pad2ps
 pkgver=1.0.6
 pkgrel=1
-pkgdesc='Visual controller translator and diagnostic tool'
+pkgdesc='Pad2PS Controller — visual controller translator and diagnostic tool'
 arch=('x86_64')
-url='https://github.com/RbtSwift/Pad2PS'
+url='https://github.com/RbtSwift/Pad2PS-Controller'
 license=('MIT')
 depends=(
   'alsa-lib'
@@ -32,9 +32,9 @@ depends=(
   'pango'
 )
 source=(
-  "Pad2PS-${pkgver}-x86_64.tar.gz::https://github.com/RbtSwift/Pad2PS/releases/download/v${pkgver}/Pad2PS-${pkgver}-x86_64.tar.gz"
-  "pad2ps.desktop::https://raw.githubusercontent.com/RbtSwift/Pad2PS/v${pkgver}/desktop/io.github.rbtswift.Pad2PS.desktop"
-  "icon.png::https://raw.githubusercontent.com/RbtSwift/Pad2PS/v${pkgver}/desktop/icon.png"
+  "Pad2PS-${pkgver}-x86_64.tar.gz::https://github.com/RbtSwift/Pad2PS-Controller/releases/download/v${pkgver}/Pad2PS-${pkgver}-x86_64.tar.gz"
+  "pad2ps.desktop::https://raw.githubusercontent.com/RbtSwift/Pad2PS-Controller/v${pkgver}/desktop/io.github.rbtswift.Pad2PS.desktop"
+  "icon.png::https://raw.githubusercontent.com/RbtSwift/Pad2PS-Controller/v${pkgver}/desktop/icon.png"
 )
 sha256sums=(
   'a3d1e65204090647ca4d6a3560cb51af3dfec231f8c535898c149d926f3efef8'

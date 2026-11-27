@@ -16,12 +16,7 @@ import {
   type EcosystemAppId,
 } from '../data/ecosystem';
 import type {AppLanguage} from '../data/i18n';
-import {
-  Pad2PSConnectIcon,
-  Pad2PSIcon,
-  Pad2PSLauncherIcon,
-  Pad2PSPortalLogo,
-} from './Pad2PSLogo';
+import {Pad2PSPortalLogo} from './Pad2PSLogo';
 import {PortalNavbar} from './PortalNavbar';
 
 interface HomePageProps {
@@ -130,17 +125,18 @@ const COPY = {
 } as const;
 
 function renderAppIcon(id: EcosystemAppId) {
-  if (id === 'controller') {
-    return (
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#FF2E93]/35 bg-[#121218]">
-        <Pad2PSIcon cropToController className="h-7 w-9" accentColor="#FF2E93" />
-      </div>
-    );
-  }
-  if (id === 'launcher') {
-    return <Pad2PSLauncherIcon className="h-12 w-12" />;
-  }
-  return <Pad2PSConnectIcon className="h-12 w-12" />;
+  const source = id === 'controller' ? '/logos/controller-logo.svg' : id === 'launcher' ? '/logos/launcher-logo.png' : '/logos/connect-logo.svg';
+  const name = id === 'controller' ? 'Pad2PS Controller' : id === 'launcher' ? 'Pad2PS Launcher' : 'Pad2PS Connect';
+  return (
+    <img
+      src={source}
+      alt={`Logo ${name}`}
+      width={48}
+      height={48}
+      loading="lazy"
+      className="h-12 w-12 shrink-0 rounded-xl object-contain"
+    />
+  );
 }
 
 export function HomePage({lang, onChangeLang, onNavigate}: HomePageProps) {

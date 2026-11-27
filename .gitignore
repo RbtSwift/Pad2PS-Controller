@@ -39,3 +39,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Credenciais locais de assinatura Android (nunca versionar)
+signing.properties

@@ -1,4 +1,4 @@
-# Manual de empacotamento e publicação — Pad2PS
+# Manual de empacotamento e publicação — Pad2PS Controller
 
 Este manual descreve o estado do repositório Pad2PS e seus procedimentos de release. Os comandos foram alinhados a `.github/workflows/release.yml` e `.github/workflows/publish-stores.yml`. **Build local**, **publicação automatizada** e **assinatura** são coisas distintas: uma etapa só é considerada configurada quando o workflow, os segredos e os metadados correspondentes estão presentes.
 
@@ -193,7 +193,7 @@ jarsigner -verify -verbose -certs android/android/app/build/outputs/bundle/relea
 
 Compare o certificado do APK com o certificado permanente de distribuição. A chave precisa ser a mesma entre versões instaladas diretamente para permitir atualização in-place. Para Play, valide também o AAB no Play Console ou com `bundletool validate --bundle=<arquivo.aab>`.
 
-**Limitação importante:** `android/android/app/build.gradle` seleciona a assinatura de debug quando o keystore ou qualquer variável de senha/alias não existe. Portanto, `assembleRelease` pode terminar com artefatos chamados `release` que estão assinados com chave de debug. Não distribua esses arquivos como release. `versionCode` precisa aumentar a cada nova submissão à Play; o código atual é `7`.
+**Importante:** `android/android/app/build.gradle` lê a keystore `android/android/app/signing.keystore` e resolve `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD` na ordem ambiente → `signing.properties` da raiz (ignorado, `600`) → `-P`. Sem keystore ou credenciais, `assembleRelease` gera artefatos assinados em debug. Confira com `apksigner verify --print-certs` antes de publicar. `versionCode` atual é `7`.
 
 ### 2.5 Assinaturas: o que o projeto configura
 
@@ -203,7 +203,7 @@ Compare o certificado do APK com o certificado permanente de distribuição. A c
 | `.flatpak` | O bundle é criado sem opção de assinatura GPG |
 | Índices APT | `Release.gpg` e `InRelease` são assinados **somente** se `GPG_PRIVATE_KEY` e `GPG_PASSPHRASE` forem configurados |
 | `.exe` | Assinatura depende dos secrets de certificado Windows; valide Authenticode |
-| `.apk` / `.aab` | Keystore de release é opcional no script, mas sem ele a saída usa assinatura debug e não serve como release oficial |
+| `.apk` / `.aab` | Assinados com a keystore do ecossistema (`CN=Pad2PS Admin`) quando `signing.keystore` e as credenciais estão disponíveis; caso contrário caem para debug |
 
 Não publique um artefato como “assinado” sem confirmar a assinatura usando a ferramenta de validação da plataforma.
 
@@ -254,7 +254,7 @@ O job `publish-release` baixa os artefatos Linux, instala `dpkg-dev` e `gnupg`, 
 
 Os arquivos e o changelog Debian são copiados para `gh-pages:apt/` (changelog em `apt/changelogs/`) e o workflow faz commit/push para `gh-pages`. O script `.github/scripts/generate_debian_changelog.py` extrai os bullets em Português de `RELEASE_NOTES.md`.
 
-Verificações manuais depois da publicação, usando os arquivos obtidos de `https://rbtswift.github.io/Pad2PS/apt/`:
+Verificações manuais depois da publicação, usando os arquivos obtidos de `https://rbtswift.github.io/Pad2PS-Controller/apt/`:
 
 ```bash
 gzip -t Packages.gz
@@ -264,7 +264,7 @@ gpg --verify Release.gpg Release
 
 Os dois últimos comandos exigem a chave pública confiável importada no GPG local. A assinatura do índice não equivale a assinatura individual do `.deb`.
 
-**Pontos a corrigir/confirmar antes de recomendar instalação via APT:** `desktop/pad2ps.list` atualmente declara `deb [trusted=yes] https://github.com/RbtSwift/Pad2PS/releases/latest/download/ ./`, enquanto os índices são publicados em `https://rbtswift.github.io/Pad2PS/apt/`. Além de apontar para um local diferente do workflow, `[trusted=yes]` desabilita a validação normal de assinatura pelo APT. O repositório não configura importação/instalação de chave pública nem cliente APT verificando `InRelease`; a presença condicional de assinaturas no Pages, sozinha, não configura um canal APT autenticado.
+**Pontos a corrigir/confirmar antes de recomendar instalação via APT:** `desktop/pad2ps.list` atualmente declara `deb [trusted=yes] https://github.com/RbtSwift/Pad2PS-Controller/releases/latest/download/ ./`, enquanto os índices são publicados em `https://rbtswift.github.io/Pad2PS-Controller/apt/`. Além de apontar para um local diferente do workflow, `[trusted=yes]` desabilita a validação normal de assinatura pelo APT. O repositório não configura importação/instalação de chave pública nem cliente APT verificando `InRelease`; a presença condicional de assinaturas no Pages, sozinha, não configura um canal APT autenticado.
 
 ## 5. Lojas e distribuição externa
 
@@ -310,7 +310,7 @@ Rode também o build correspondente à plataforma de distribuição. Revise as a
 
 ## 7. Sincronizar artefatos finais
 
-Após a GitHub Release de **Pad2PS** estar publicada com todos os assets e a release do **Pad2PS-Launcher** também estar disponível, execute o sincronizador fornecido fora deste repositório:
+Após a GitHub Release de **Pad2PS Controller** estar publicada com todos os assets e a release do **Pad2PS-Launcher** também estar disponível, execute o sincronizador fornecido fora deste repositório:
 
 ```bash
 cd /home/eusolravi/Projetos/finalizados
@@ -318,13 +318,13 @@ cd /home/eusolravi/Projetos/finalizados
 ./sync-releases.sh
 ```
 
-O script requer `gh` autenticado, `jq`, `sha256sum`, `stat` e `diff`. Primeiro baixa releases de `RbtSwift/Pad2PS` e `RbtSwift/Pad2PS-Launcher`, confere o manifesto de assets, nomes, tamanhos e SHA-256 publicados pelo GitHub e faz preflight de conflitos. `--check-only` valida sem alterar as pastas de destino. A execução normal arquiva a versão atualmente em `Versao atual/` em `Versoes anteriores/`, organiza a nova versão por plataforma e atualiza `LEIA-ME.md`.
+O script requer `gh` autenticado, `jq`, `sha256sum`, `stat` e `diff`. Primeiro baixa releases de `RbtSwift/Pad2PS-Controller` e `RbtSwift/Pad2PS-Launcher`, confere o manifesto de assets, nomes, tamanhos e SHA-256 publicados pelo GitHub e faz preflight de conflitos. `--check-only` valida sem alterar as pastas de destino. A execução normal arquiva a versão atualmente em `Versao atual/` em `Versoes anteriores/`, organiza a nova versão por plataforma e atualiza `LEIA-ME.md`.
 
 Para Pad2PS, os assets são separados em `Linux/`, `Linux/APT/`, `Windows/` e `Android/`; tipos não classificados (por exemplo imagens/textos) ficam na pasta da versão. O sincronizador espera que as releases de **ambos** os repositórios tenham assets, e aborta se o nome/tamanho/hash não corresponder ou se já houver conteúdo diferente no destino. Não remova nem substitua manualmente os diretórios conflitantes sem revisar a saída do preflight.
 
 ## 8. Limitações verificadas
 
-* O job Android não roda por padrão; depende da variável de repositório `ANDROID_SIGNING_ENABLED=true`. Sem keystore/credenciais completas, o Gradle usa chave debug.
+* O job Android não roda por padrão; depende da variável de repositório `ANDROID_SIGNING_ENABLED=true`. Sem keystore/credenciais completas, o Gradle usa chave debug; localmente use `signing.properties`.
 * A assinatura GPG dos índices APT é condicional; assinatura de artefatos Linux e Flatpak não está configurada nos comandos de build.
 * `desktop/pad2ps.list` usa `[trusted=yes]` e aponta para o caminho de download da GitHub Release, diferente do diretório `apt/` em GitHub Pages onde o workflow grava índices. Não trate a configuração atual como instalação APT autenticada sem corrigir e testar esse caminho.
 * A geração do bundle `.flatpak` não equivale à publicação no Flathub.

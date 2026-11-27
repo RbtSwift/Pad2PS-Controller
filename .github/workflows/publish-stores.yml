@@ -26,7 +26,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
         run: |
           VERSION="${RELEASE_TAG#v}"
-          URL="https://github.com/RbtSwift/Pad2PS/releases/download/${RELEASE_TAG}/Pad2PS-${VERSION}-x86_64.tar.gz"
+          URL="https://github.com/RbtSwift/Pad2PS-Controller/releases/download/${RELEASE_TAG}/Pad2PS-${VERSION}-x86_64.tar.gz"
           curl --fail --location --silent --show-error "$URL" --output /tmp/pad2ps.tar.gz
           SHA=$(sha256sum /tmp/pad2ps.tar.gz | cut -d' ' -f1)
           python3 - "$VERSION" "$URL" "$SHA" <<'PY'
@@ -38,7 +38,7 @@ jobs:
           path = pathlib.Path("snap/snapcraft.yaml")
           content = path.read_text()
           content, version_count = re.subn(r"(?m)^version: .+$", f"version: '{version}'", content, count=1)
-          content, url_count = re.subn(r"(?m)^    source: https://github\.com/RbtSwift/Pad2PS/releases/download/.+$", f"    source: {url}", content, count=1)
+          content, url_count = re.subn(r"(?m)^    source: https://github\.com/RbtSwift/Pad2PS-Controller/releases/download/.+$", f"    source: {url}", content, count=1)
           content, checksum_count = re.subn(r"(?m)^    source-checksum: sha256/[0-9a-f]{64}$", f"    source-checksum: sha256/{checksum}", content, count=1)
           if (version_count, url_count, checksum_count) != (1, 1, 1):
               raise SystemExit("Unable to update Snap package metadata")
@@ -66,8 +66,8 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
         run: |
           VERSION="${RELEASE_TAG#v}"
-          BASE_URL="https://github.com/RbtSwift/Pad2PS/releases/download/${RELEASE_TAG}"
-          RAW_URL="https://raw.githubusercontent.com/RbtSwift/Pad2PS/${RELEASE_TAG}/desktop"
+          BASE_URL="https://github.com/RbtSwift/Pad2PS-Controller/releases/download/${RELEASE_TAG}"
+          RAW_URL="https://raw.githubusercontent.com/RbtSwift/Pad2PS-Controller/${RELEASE_TAG}/desktop"
           curl --fail --location --silent --show-error "$BASE_URL/Pad2PS-${VERSION}-x86_64.tar.gz" --output /tmp/pad2ps.tar.gz
           curl --fail --location --silent --show-error "$RAW_URL/io.github.rbtswift.Pad2PS.desktop" --output /tmp/pad2ps.desktop
           curl --fail --location --silent --show-error "$RAW_URL/icon.png" --output /tmp/pad2ps-icon.png
@@ -95,19 +95,19 @@ jobs:
           content, version_count = re.subn(r"(?m)^(\s*pkgver = ).+$", rf"\g<1>{version}", content, count=1)
           content, tarball_count = re.subn(
               r"(?m)^(\s*source = ).+Pad2PS-[^/\s]+-x86_64\.tar\.gz$",
-              rf"\g<1>Pad2PS-{version}-x86_64.tar.gz::https://github.com/RbtSwift/Pad2PS/releases/download/{tag}/Pad2PS-{version}-x86_64.tar.gz",
+              rf"\g<1>Pad2PS-{version}-x86_64.tar.gz::https://github.com/RbtSwift/Pad2PS-Controller/releases/download/{tag}/Pad2PS-{version}-x86_64.tar.gz",
               content,
               count=1,
           )
           content, desktop_count = re.subn(
               r"(?m)^(\s*source = pad2ps\.desktop::).+$",
-              rf"\g<1>https://raw.githubusercontent.com/RbtSwift/Pad2PS/{tag}/desktop/io.github.rbtswift.Pad2PS.desktop",
+              rf"\g<1>https://raw.githubusercontent.com/RbtSwift/Pad2PS-Controller/{tag}/desktop/io.github.rbtswift.Pad2PS.desktop",
               content,
               count=1,
           )
           content, icon_count = re.subn(
               r"(?m)^(\s*source = icon\.png::).+$",
-              rf"\g<1>https://raw.githubusercontent.com/RbtSwift/Pad2PS/{tag}/desktop/icon.png",
+              rf"\g<1>https://raw.githubusercontent.com/RbtSwift/Pad2PS-Controller/{tag}/desktop/icon.png",
               content,
               count=1,
           )

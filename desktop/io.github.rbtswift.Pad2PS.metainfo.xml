@@ -5,8 +5,8 @@
   <project_license>MIT</project_license>
   <icon type="stock">io.github.rbtswift.Pad2PS</icon>
   <categories><category>Utility</category><category>Game</category></categories>
-  <name>Pad2PS</name>
-  <summary>Tradutor visual e diagnosticador de controles</summary>
+  <name>Pad2PS Controller</name>
+  <summary>Pad2PS Controller — tradutor visual e diagnosticador de controles</summary>
   <description>
     <p>
       Traduz entradas de controles em tempo real e oferece ferramentas de diagnóstico
@@ -14,8 +14,8 @@
     </p>
   </description>
   <launchable type="desktop-id">io.github.rbtswift.Pad2PS.desktop</launchable>
-  <url type="homepage">https://github.com/RbtSwift/Pad2PS</url>
-  <url type="bugtracker">https://github.com/RbtSwift/Pad2PS/issues</url>
+  <url type="homepage">https://github.com/RbtSwift/Pad2PS-Controller</url>
+  <url type="bugtracker">https://github.com/RbtSwift/Pad2PS-Controller/issues</url>
   <developer id="io.github.rbtswift">
     <name>Pad2PS (Ravi Rosa)</name>
   </developer>

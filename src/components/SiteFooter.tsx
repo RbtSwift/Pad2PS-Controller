@@ -86,13 +86,13 @@ export function SiteFooter({
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
               <a
-                href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/RbtSwift/Pad2PS"
+                href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/RbtSwift/Pad2PS-Controller"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(event) =>
                   handleExternalLinkClick(
                     event,
-                    'https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/RbtSwift/Pad2PS'
+                    'https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/RbtSwift/Pad2PS-Controller'
                   )
                 }
                 className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-fuchsia-500 to-pink-500 px-3 py-2 text-[11px] font-bold text-white transition hover:brightness-110 sm:text-xs"
@@ -101,13 +101,13 @@ export function SiteFooter({
                 {lang === 'en' ? 'Install with Obtainium' : 'Instalar com Obtainium'}
               </a>
               <a
-                href="https://github.com/RbtSwift/Pad2PS/releases"
+                href="https://github.com/RbtSwift/Pad2PS-Controller/releases"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(event) =>
                   handleExternalLinkClick(
                     event,
-                    'https://github.com/RbtSwift/Pad2PS/releases'
+                    'https://github.com/RbtSwift/Pad2PS-Controller/releases'
                   )
                 }
                 className="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-[11px] font-semibold text-zinc-200 transition hover:border-fuchsia-300/40 hover:text-white sm:text-xs"
@@ -228,11 +228,11 @@ export function SiteFooter({
         </a>
 
         <a
-          href="https://github.com/RbtSwift/Pad2PS"
+          href="https://github.com/RbtSwift/Pad2PS-Controller"
           target="_blank"
           rel="noopener noreferrer"
           onClick={(event) =>
-            handleExternalLinkClick(event, 'https://github.com/RbtSwift/Pad2PS')
+            handleExternalLinkClick(event, 'https://github.com/RbtSwift/Pad2PS-Controller')
           }
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#121216]/90 border text-[#A1A1AA] hover:text-white transition-all whitespace-nowrap"
           style={{borderColor: 'rgba(var(--accent-rgb), 0.22)'}}
