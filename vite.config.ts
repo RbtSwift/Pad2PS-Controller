@@ -66,7 +66,18 @@ export default defineConfig(() => {
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      // Build/sandbox trees (Flatpak, Gradle, Electron) contain device nodes and
+      // symlinks that make the watcher crash with ELOOP/EIO; never watch them.
+      watch:
+        process.env.DISABLE_HMR === 'true'
+          ? null
+          : {
+              ignored: [
+                '**/desktop/{flatpak_build,flatpak_repo,release,dist,node_modules,.flatpak-builder}/**',
+                '**/android/{node_modules,android/build,android/app/build}/**',
+                '**/dist/**',
+              ],
+            },
     },
   };
 });
