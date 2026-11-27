@@ -56,7 +56,11 @@ export function detectPlatform(): 'android' | 'windows' | 'linux' {
 }
 
 export async function checkForAppUpdate(
-  repo: 'RbtSwift/Pad2PS' | 'RbtSwift/Pad2PS-Launcher',
+  repo:
+    | 'RbtSwift/Pad2PS'
+    | 'RbtSwift/Pad2PS-Controller'
+    | 'RbtSwift/Pad2PS-Launcher'
+    | 'RbtSwift/Pad2PS-Connect',
   currentVersion = '1.0.6'
 ): Promise<UpdateCheckResult> {
   try {

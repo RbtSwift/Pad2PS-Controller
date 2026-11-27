@@ -18,6 +18,25 @@ const DISPLAY_MODES = [
   '(display-mode: window-controls-overlay)',
 ] as const;
 
+export function isNativePackagedApp(): boolean {
+  if (typeof window === 'undefined') {
+    return false;
+  }
+
+  const w = window as unknown as Record<string, unknown>;
+  const userAgent = window.navigator?.userAgent || '';
+  const protocol = window.location?.protocol || '';
+  return (
+    'pad2psDesktop' in w ||
+    'Capacitor' in w ||
+    '__TAURI__' in w ||
+    '__TAURI_INTERNALS__' in w ||
+    userAgent.includes('Electron') ||
+    protocol === 'file:' ||
+    protocol === 'capacitor:'
+  );
+}
+
 export function detectIsInstalledApp(): boolean {
   if (typeof window === 'undefined') {
     return false;
@@ -40,18 +59,7 @@ export function detectIsInstalledApp(): boolean {
   }
 
   // 3. Desktop wrappers (Electron, Tauri / Pake) & Mobile wrappers (Capacitor Android)
-  const w = window as unknown as Record<string, unknown>;
-  const userAgent = window.navigator?.userAgent || '';
-  const protocol = window.location?.protocol || '';
-  if (
-    'pad2psDesktop' in w ||
-    'Capacitor' in w ||
-    '__TAURI__' in w ||
-    '__TAURI_INTERNALS__' in w ||
-    userAgent.includes('Electron') ||
-    protocol === 'file:' ||
-    protocol === 'capacitor:'
-  ) {
+  if (isNativePackagedApp()) {
     return true;
   }
 

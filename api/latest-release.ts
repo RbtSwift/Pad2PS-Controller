@@ -27,9 +27,17 @@ const RELEASE_PROJECTS = {
     api: 'https://api.github.com/repos/RbtSwift/Pad2PS/releases/latest',
     releases: 'https://github.com/RbtSwift/Pad2PS/releases/latest',
   },
+  'RbtSwift/Pad2PS-Controller': {
+    api: 'https://api.github.com/repos/RbtSwift/Pad2PS-Controller/releases/latest',
+    releases: 'https://github.com/RbtSwift/Pad2PS-Controller/releases/latest',
+  },
   'RbtSwift/Pad2PS-Launcher': {
     api: 'https://api.github.com/repos/RbtSwift/Pad2PS-Launcher/releases/latest',
     releases: 'https://github.com/RbtSwift/Pad2PS-Launcher/releases/latest',
+  },
+  'RbtSwift/Pad2PS-Connect': {
+    api: 'https://api.github.com/repos/RbtSwift/Pad2PS-Connect/releases/latest',
+    releases: 'https://github.com/RbtSwift/Pad2PS-Connect/releases/latest',
   },
 } as const;
 
@@ -40,9 +48,15 @@ function isReleaseRepository(value: string): value is ReleaseRepository {
 }
 
 function fallbackRelease(repository: ReleaseRepository) {
+  const names: Record<ReleaseRepository, string> = {
+    'RbtSwift/Pad2PS': 'Pad2PS',
+    'RbtSwift/Pad2PS-Controller': 'Pad2PS Controller',
+    'RbtSwift/Pad2PS-Launcher': 'Pad2PS Launcher',
+    'RbtSwift/Pad2PS-Connect': 'Pad2PS Connect',
+  };
   return {
     tag_name: '',
-    name: repository === 'RbtSwift/Pad2PS' ? 'Pad2PS' : 'Pad2PS Launcher',
+    name: names[repository],
     html_url: RELEASE_PROJECTS[repository].releases,
     published_at: null,
     body: '',

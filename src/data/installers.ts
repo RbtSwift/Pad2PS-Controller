@@ -1,17 +1,24 @@
 export const RELEASE_PROJECTS = [
   {
+    id: 'controller',
+    repo: 'RbtSwift/Pad2PS-Controller',
+    name: 'Pad2PS Controller',
+    description: 'Tradutor visual, overlay em tempo real e suíte de diagnóstico.',
+    fallback: 'https://github.com/RbtSwift/Pad2PS-Controller/releases/latest',
+  },
+  {
     id: 'launcher',
     repo: 'RbtSwift/Pad2PS-Launcher',
-    name: 'Pad2PS-Launcher',
+    name: 'Pad2PS Launcher',
     description: 'Uma central de jogos estilo console para jogar da cama ou do sofá, controlada 100% pelo gamepad.',
     fallback: 'https://github.com/RbtSwift/Pad2PS-Launcher/releases/latest',
   },
   {
-    id: 'pad2ps',
-    repo: 'RbtSwift/Pad2PS',
-    name: 'Pad2PS Oficial',
-    description: 'Tradutor visual, overlay em tempo real e suíte de diagnóstico.',
-    fallback: 'https://github.com/RbtSwift/Pad2PS/releases/latest',
+    id: 'connect',
+    repo: 'RbtSwift/Pad2PS-Connect',
+    name: 'Pad2PS Connect',
+    description: 'Integração local PC ↔ Android para arquivos, área de transferência, mídia e comandos.',
+    fallback: 'https://github.com/RbtSwift/Pad2PS-Connect/releases/latest',
   },
 ] as const;
 

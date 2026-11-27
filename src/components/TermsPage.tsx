@@ -3,7 +3,7 @@ import type {MouseEvent} from 'react';
 import type {AppLanguage, Translations} from '../data/i18n';
 import {NEON_THEMES} from '../data/themes';
 import {openExternalUrl} from '../hooks/useIsInstalledApp';
-import {Pad2PSLogo} from './Pad2PSLogo';
+import {Pad2PSPortalLogo} from './Pad2PSLogo';
 
 interface TermsPageProps {
   lang: AppLanguage;
@@ -42,22 +42,23 @@ const LEGAL_CONTENT: Record<AppLanguage, LegalContent> = {
       {
         title: '1. Escopo e Produtos Abrangidos',
         bullets: [
-          'Pad2PS: Aplicação multiplataforma (disponível via Web em www.pad2ps.com.br, Desktop e Mobile) voltada para tradução visual de botões, consulta de layouts interativos de controles (PlayStation, Xbox, Nintendo, entre outros), diagnóstico de entradas e referência rápida de comandos.',
-          'Pad2PS Launcher: Aplicação multiplataforma (Desktop, Mobile e Web) destinada à organização, catalogação e inicialização unificada de bibliotecas de jogos, plataformas digitais, mídias físicas/virtuais e emuladores configurados localmente pelo usuário.',
+          'Pad2PS Controller: Aplicação multiplataforma (disponível via Web em pad2ps.com.br/controller, Desktop e Mobile) voltada para tradução visual de botões, consulta de layouts interativos (PlayStation, Xbox, Nintendo), controle virtual Wi-Fi, diagnóstico de entradas e referência rápida de comandos.',
+          'Pad2PS Launcher: Aplicação multiplataforma (Desktop e Mobile) destinada à organização, catalogação e inicialização unificada de bibliotecas de jogos, plataformas digitais e emuladores configurados localmente pelo usuário.',
+          'Pad2PS Connect: Aplicação multiplataforma (Linux, Windows e Android) voltada para integração local PC ↔ Android: transferência de arquivos, área de transferência sincronizada, controle de mídia, comandos remotos e leitura de hardware na rede Wi-Fi local.',
         ],
-        note: 'Nota: Expressões descritivas utilizadas em lojas de aplicativos ou mecanismos de busca, como “Guia de Controle”, têm caráter meramente informativo para auxiliar na descoberta do software, não alterando o nome oficial Pad2PS.',
+        note: 'Nota: Expressões descritivas utilizadas em lojas de aplicativos ou mecanismos de busca, como “Guia de Controle”, têm caráter meramente informativo para auxiliar na descoberta do software, não alterando o nome oficial do ecossistema Pad2PS.',
       },
       {
         title: '2. Propriedade Intelectual e Marcas de Terceiros',
         bullets: [
-          'Direitos do Desenvolvedor: O código-fonte, a identidade visual, os textos, os ícones originais e as interfaces do Pad2PS e do Pad2PS Launcher são de titularidade de Ravi Rosa (rbtswift), protegidos pelas leis de direitos autorais e licenças de software aplicáveis.',
+          'Direitos do Desenvolvedor: O código-fonte, a identidade visual, os textos, os ícones originais e as interfaces do Pad2PS Controller, Pad2PS Launcher e Pad2PS Connect são de titularidade de Ravi Rosa (rbtswift), protegidos pelas leis de direitos autorais e licenças open-source aplicáveis.',
           'Marcas de Terceiros: Nomes comerciais, logotipos, simbologias de botões e referências a consoles, controles ou plataformas (incluindo, mas não se limitando a PlayStation, DualShock, DualSense, Xbox, Nintendo, Steam, Heroic, Lutris, PCSX2 e DuckStation) pertencem exclusivamente aos seus respectivos proprietários e são mencionados apenas para fins de compatibilidade, identificação visual e referência informativa, sem qualquer vínculo oficial, patrocínio ou endosso.',
         ],
       },
       {
         title: '3. Responsabilidade sobre Arquivos Locais, Jogos e Emulação',
         bullets: [
-          'Uso Exclusivamente Local: O Pad2PS Launcher atua estritamente como uma interface organizadora de arquivos, atalhos, executáveis e diretórios já existentes no dispositivo do usuário.',
+          'Uso Exclusivamente Local: Os aplicativos do ecossistema Pad2PS atuam estritamente sobre arquivos, controles, rede local e diretórios já existentes nos dispositivos do usuário.',
           'Proibição de Pirataria: Nenhuma aplicação do ecossistema Pad2PS hospeda, distribui, comercializa ou fornece links para download de jogos protegidos por direitos autorais, imagens de disco (ROMs/ISOs) ou arquivos de sistema (BIOS).',
           'Responsabilidade do Usuário: É de inteira responsabilidade do usuário garantir que possui licença legal ou cópia legítima de todos os jogos, softwares e arquivos adicionados ou iniciados por meio do Pad2PS Launcher, bem como respeitar os termos de uso de cada plataforma ou emulador integrado.',
         ],
@@ -65,34 +66,35 @@ const LEGAL_CONTENT: Record<AppLanguage, LegalContent> = {
       {
         title: '4. Política de Privacidade e Proteção de Dados (LGPD)',
         paragraphs: [
-          'O Pad2PS e o Pad2PS Launcher foram projetados com foco em privacidade e funcionamento local, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD):',
+          'Todos os aplicativos do ecossistema Pad2PS foram projetados com foco em privacidade e funcionamento local, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD):',
         ],
         bullets: [
           'Dados do Formulário de Contato: O formulário opcional solicita nome, e-mail, assunto e mensagem para responder a solicitações de suporte e privacidade. Quando configurado, o envio é processado pelo Web3Forms e encaminhado a contato@pad2ps.com.br; esses dados não são necessários para usar as aplicações.',
-          'Armazenamento Local: Preferências de interface, layouts selecionados, caminhos de pastas de jogos, capas e configurações de controles são armazenados localmente no próprio dispositivo do usuário (via armazenamento local do navegador ou arquivos de configuração do sistema).',
-          'Logs Técnicos e Serviços de Distribuição: Ao acessar o portal web (www.pad2ps.com.br) ou baixar os aplicativos por lojas oficiais (como a Google Play Store) e repositórios (como o GitHub), dados técnicos básicos e anônimos (como endereço IP temporário, modelo do dispositivo, versão do sistema operacional e relatórios de falha) podem ser processados pelos respectivos provedores de infraestrutura e distribuição para fins de segurança, entrega de atualizações e estabilidade.',
-          'Permissões do Sistema: Eventuais permissões solicitadas pelo Pad2PS ou pelo Pad2PS Launcher (como acesso a diretórios locais para leitura de bibliotecas de jogos ou leitura de dispositivos de entrada/gamepads) são utilizadas exclusivamente para executar as funcionalidades principais do aplicativo no dispositivo, sem envio dessas informações para servidores externos.',
+          'Armazenamento Local: Preferências de interface, layouts selecionados, caminhos de pastas de jogos, capas e configurações de controles são armazenados localmente no próprio dispositivo do usuário.',
+          'Logs Técnicos e Serviços de Distribuição: Ao acessar o portal web (pad2ps.com.br) ou baixar os aplicativos por lojas oficiais e repositórios (como o GitHub), dados técnicos básicos e anônimos (como endereço IP temporário, modelo do dispositivo e versão do sistema) podem ser processados pelos respectivos provedores de infraestrutura.',
+          'Permissões do Sistema: Permissões solicitadas pelos aplicativos (acesso a diretórios locais, rede Wi-Fi local no Pad2PS Connect ou leitura de gamepads) são utilizadas exclusivamente para executar as funcionalidades principais no dispositivo, sem envio para servidores externos.',
         ],
       },
       {
         title: '5. Isenção de Garantias e Limitação de Responsabilidade',
         bullets: [
-          'Fornecimento “No Estado em que se Encontra”: O Pad2PS e o Pad2PS Launcher são disponibilizados gratuitamente “no estado em que se encontram” (as is), sem garantias expressas ou implícitas de funcionamento ininterrupto ou compatibilidade universal com todos os modelos de controles genéricos, adaptadores USB/Bluetooth, drivers de sistema operacional ou versões específicas de emuladores de terceiros.',
-          'Limitação de Danos: O desenvolvedor não se responsabiliza por perdas de dados decorrentes de configurações incorretas de diretórios pelo usuário, modificações em arquivos de terceiros ou indisponibilidades temporárias de serviços externos.',
+          'Fornecimento “No Estado em que se Encontra”: O ecossistema Pad2PS é disponibilizado gratuitamente “no estado em que se encontra” (as is), sem garantias expressas ou implícitas de funcionamento ininterrupto ou compatibilidade universal com todos os modelos de hardware ou emuladores de terceiros.',
+          'Limitação de Danos: O desenvolvedor não se responsabiliza por perdas de dados decorrentes de configurações incorretas pelo usuário, modificações em arquivos de terceiros ou indisponibilidades temporárias de serviços externos.',
         ],
       },
       {
         title: '6. Atualizações destes Termos e Contato',
         paragraphs: [
-          'Estes Termos de Uso e Política de Privacidade podem ser atualizados periodicamente para refletir novos recursos no Pad2PS, no Pad2PS Launcher ou adequações legais. A versão mais recente estará sempre disponível na página oficial do projeto.',
+          'Estes Termos de Uso e Política de Privacidade podem ser atualizados periodicamente para refletir novos recursos no ecossistema Pad2PS ou adequações legais.',
           'Para dúvidas, sugestões, suporte técnico ou solicitações relacionadas à privacidade, entre em contato pelos canais oficiais:',
         ],
         links: [
           {label: 'E-mail: contato@pad2ps.com.br', href: 'mailto:contato@pad2ps.com.br'},
           {label: 'Portal Oficial: https://www.pad2ps.com.br', href: 'https://www.pad2ps.com.br'},
           {label: 'Discord: discord.gg/TWfKNvGkcj', href: 'https://discord.gg/TWfKNvGkcj'},
-          {label: 'Pad2PS: github.com/RbtSwift/Pad2PS', href: 'https://github.com/RbtSwift/Pad2PS'},
+          {label: 'Pad2PS Controller: github.com/RbtSwift/Pad2PS-Controller', href: 'https://github.com/RbtSwift/Pad2PS-Controller'},
           {label: 'Pad2PS Launcher: github.com/RbtSwift/Pad2PS-Launcher', href: 'https://github.com/RbtSwift/Pad2PS-Launcher'},
+          {label: 'Pad2PS Connect: github.com/RbtSwift/Pad2PS-Connect', href: 'https://github.com/RbtSwift/Pad2PS-Connect'},
         ],
       },
     ],
@@ -106,57 +108,58 @@ const LEGAL_CONTENT: Record<AppLanguage, LegalContent> = {
       {
         title: '1. Scope and Covered Products',
         bullets: [
-          'Pad2PS: A cross-platform application (available on the Web at www.pad2ps.com.br, Desktop, and Mobile) for visual button translation, interactive controller layout reference (PlayStation, Xbox, Nintendo, and others), input diagnostics, and quick command reference.',
-          'Pad2PS Launcher: A cross-platform application (Desktop, Mobile, and Web) for organizing, cataloging, and launching unified libraries of games, digital platforms, physical/virtual media, and emulators configured locally by the user.',
+          'Pad2PS Controller: Cross-platform application (Web at pad2ps.com.br/controller, Desktop, and Mobile) for visual button translation, interactive controller layout reference (PlayStation, Xbox, Nintendo), virtual Wi-Fi gamepad, input diagnostics, and command history.',
+          'Pad2PS Launcher: Cross-platform application (Desktop and Mobile) for organizing, cataloging, and launching unified libraries of games, digital stores, and locally configured emulators.',
+          'Pad2PS Connect: Cross-platform application (Linux, Windows, and Android) for local PC-to-Android integration: wireless file transfer, synced clipboard, media controls, remote commands, and hardware specs over local Wi-Fi.',
         ],
-        note: 'Note: Descriptive terms used in app stores or search engines, such as “Controller Guide,” are informational only and help users discover the software; they do not change the official name Pad2PS.',
+        note: 'Note: Descriptive terms used in app stores or search engines, such as “Controller Guide,” are informational only and do not alter the official Pad2PS ecosystem brand.',
       },
       {
         title: '2. Intellectual Property and Third-Party Trademarks',
         bullets: [
-          'Developer Rights: The source code, visual identity, text, original icons, and interfaces of Pad2PS and Pad2PS Launcher belong to Ravi Rosa (rbtswift) and are protected by applicable copyright laws and software licenses.',
-          'Third-Party Trademarks: Trade names, logos, button symbols, and references to consoles, controllers, or platforms (including, but not limited to, PlayStation, DualShock, DualSense, Xbox, Nintendo, Steam, Heroic, Lutris, PCSX2, and DuckStation) belong exclusively to their respective owners and are mentioned only for compatibility, visual identification, and informational reference, without any official affiliation, sponsorship, or endorsement.',
+          'Developer Rights: Source code, visual identity, text, original icons, and interfaces of Pad2PS Controller, Pad2PS Launcher, and Pad2PS Connect belong to Ravi Rosa (rbtswift) under applicable copyright and open-source licenses.',
+          'Third-Party Trademarks: Trade names, logos, button symbols, and references to consoles, controllers, or platforms (including PlayStation, DualShock, DualSense, Xbox, Nintendo, Steam, Heroic, Lutris, PCSX2, and DuckStation) belong exclusively to their respective owners and appear strictly for compatibility and informational reference.',
         ],
       },
       {
         title: '3. Responsibility for Local Files, Games, and Emulation',
         bullets: [
-          'Local Use Only: Pad2PS Launcher acts strictly as an interface for organizing files, shortcuts, executables, and directories that already exist on the user’s device.',
+          'Local Use Only: Applications in the Pad2PS ecosystem operate strictly on local files, controllers, local network devices, and directories already present on the user’s hardware.',
           'No Piracy: No application in the Pad2PS ecosystem hosts, distributes, sells, or provides download links to copyrighted games, disk images (ROMs/ISOs), or system files (BIOS).',
-          'User Responsibility: Users are solely responsible for ensuring they have a legal license or legitimate copy of all games, software, and files added to or launched through Pad2PS Launcher, and for complying with the terms of each platform or integrated emulator.',
+          'User Responsibility: Users are solely responsible for ensuring they hold legal licenses or legitimate copies of all games, software, and files launched via Pad2PS Launcher.',
         ],
       },
       {
         title: '4. Privacy Policy and Data Protection (LGPD)',
         paragraphs: [
-          'Pad2PS and Pad2PS Launcher are designed with privacy and local operation in mind, in accordance with Brazil’s General Data Protection Law (Law No. 13,709/2018 — LGPD):',
+          'All Pad2PS ecosystem apps are designed with privacy and local-first operation, in accordance with Brazil’s General Data Protection Law (Law No. 13,709/2018 — LGPD):',
         ],
         bullets: [
-          'Contact Form Data: The optional contact form asks for your name, email, subject, and message to respond to support and privacy requests. When configured, submissions are processed by Web3Forms and forwarded to contato@pad2ps.com.br; this data is not required to use the applications.',
-          'Local Storage: Interface preferences, selected layouts, game folder paths, artwork, and controller settings are stored locally on the user’s device (in browser storage or system configuration files).',
-          'Technical Logs and Distribution Services: When accessing the web portal (www.pad2ps.com.br) or downloading apps from official stores (such as Google Play Store) and repositories (such as GitHub), basic technical and anonymous data (such as temporary IP address, device model, operating system version, and crash reports) may be processed by the respective infrastructure and distribution providers for security, update delivery, and stability.',
-          'System Permissions: Any permissions requested by Pad2PS or Pad2PS Launcher (such as access to local directories to read game libraries or access to input devices/gamepads) are used solely to provide the app’s main features on the device, without sending this information to external servers.',
+          'Contact Form Data: The optional contact form requests name, email, subject, and message strictly to reply to support or privacy inquiries.',
+          'Local Storage: Preferences, layouts, game folder paths, artwork, and controller calibrations stay locally on the user’s own device.',
+          'Technical Logs and Distribution: Infrastructure and repository hosts (such as GitHub or web hosting) may process standard anonymous delivery logs when downloading installers.',
+          'System Permissions: Permissions requested (local directories, local Wi-Fi network in Pad2PS Connect, or gamepad input access) are used strictly on-device without external telemetry.',
         ],
       },
       {
         title: '5. Disclaimer of Warranties and Limitation of Liability',
         bullets: [
-          'Provided “As Is”: Pad2PS and Pad2PS Launcher are provided free of charge “as is,” without express or implied warranties of uninterrupted operation or universal compatibility with all generic controller models, USB/Bluetooth adapters, operating system drivers, or specific versions of third-party emulators.',
-          'Limitation of Damages: The developer is not responsible for data loss resulting from incorrect directory settings by the user, modifications to third-party files, or temporary unavailability of external services.',
+          'Provided “As Is”: Pad2PS ecosystem applications are provided free of charge “as is,” without express or implied warranties of universal compatibility with every third-party adapter or emulator.',
+          'Limitation of Damages: The developer is not liable for data loss caused by user misconfiguration or third-party software changes.',
         ],
       },
       {
         title: '6. Updates to These Terms and Contact',
         paragraphs: [
-          'These Terms of Use and Privacy Policy may be updated periodically to reflect new features in Pad2PS or Pad2PS Launcher or legal changes. The latest version will always be available on the project’s official page.',
-          'For questions, suggestions, technical support, or privacy-related requests, contact us through the official channels:',
+          'These Terms of Use and Privacy Policy may be updated periodically. For questions, support, or privacy requests, reach out via our official channels:',
         ],
         links: [
           {label: 'Email: contato@pad2ps.com.br', href: 'mailto:contato@pad2ps.com.br'},
           {label: 'Official Portal: https://www.pad2ps.com.br', href: 'https://www.pad2ps.com.br'},
           {label: 'Discord: discord.gg/TWfKNvGkcj', href: 'https://discord.gg/TWfKNvGkcj'},
-          {label: 'Pad2PS: github.com/RbtSwift/Pad2PS', href: 'https://github.com/RbtSwift/Pad2PS'},
+          {label: 'Pad2PS Controller: github.com/RbtSwift/Pad2PS-Controller', href: 'https://github.com/RbtSwift/Pad2PS-Controller'},
           {label: 'Pad2PS Launcher: github.com/RbtSwift/Pad2PS-Launcher', href: 'https://github.com/RbtSwift/Pad2PS-Launcher'},
+          {label: 'Pad2PS Connect: github.com/RbtSwift/Pad2PS-Connect', href: 'https://github.com/RbtSwift/Pad2PS-Connect'},
         ],
       },
     ],
@@ -206,7 +209,7 @@ export function TermsPage({
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 flex flex-col gap-5 sm:gap-6">
         {/* Top Bar */}
         <header className="w-full flex flex-wrap items-center justify-between gap-3 pb-3 border-b accent-border-subtle shrink-0">
-          <Pad2PSLogo isApp={isApp} t={t} />
+          <Pad2PSPortalLogo />
 
           <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
             {/* Neon Theme Swatches */}

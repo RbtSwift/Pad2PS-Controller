@@ -300,8 +300,8 @@ const PT_TRANSLATIONS: Translations = {
   termsPageSubtitle:
     'Documentação legal, transparência sobre armazenamento local e isenção de responsabilidade.',
   termsPageBadge: 'Documento Legal',
-  installApp: 'Baixar Apps',
-  installAppTitle: 'Baixe Apps do ecossistema Pad2PS',
+  installApp: 'Baixar App (PC / Android)',
+  installAppTitle: 'Baixar Pad2PS Controller para Linux, Windows e Android',
   installIosTitle: 'Instalar no iPhone / iPad',
   installIosStep1: '1. Toque no botão Compartilhar na barra do Safari.',
   installIosStep2: '2. Role para baixo e toque em Adicionar à Tela de Início.',
@@ -466,8 +466,8 @@ const EN_TRANSLATIONS: Translations = {
   termsPageSubtitle:
     'Legal documentation, local storage transparency, and non-affiliation disclaimer.',
   termsPageBadge: 'Legal Document',
-  installApp: 'Get Apps',
-  installAppTitle: 'Get apps from the Pad2PS ecosystem',
+  installApp: 'Download App (PC / Android)',
+  installAppTitle: 'Download Pad2PS Controller for Linux, Windows, and Android',
   installIosTitle: 'Install on iPhone / iPad',
   installIosStep1: '1. Tap the Share button in the Safari toolbar.',
   installIosStep2: '2. Scroll down and tap Add to Home Screen.',

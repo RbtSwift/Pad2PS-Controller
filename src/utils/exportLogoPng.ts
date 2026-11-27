@@ -112,16 +112,16 @@ export function buildPad2PSFullLogoSvg(
     </g>
   </g>
 
-  <!-- Assinatura Pad2PS -->
+  <!-- Assinatura Pad2PS Controller -->
   <text
     x="356"
     y="188"
     font-family="Orbitron, Outfit, DejaVu Sans, Arial, sans-serif"
     font-weight="800"
-    font-size="146"
+    font-size="112"
     letter-spacing="-2"
     fill="${textColor}"
-  >Pad<tspan fill="${accentHex}" filter="url(#p2pFullGlowSoft)">2</tspan>PS</text>
+  >Pad<tspan fill="${accentHex}" filter="url(#p2pFullGlowSoft)">2</tspan>PS <tspan font-family="Outfit, Plus Jakarta Sans, DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="72" fill="#D4D4D8">Controller</tspan></text>
 
   <text
     x="362"

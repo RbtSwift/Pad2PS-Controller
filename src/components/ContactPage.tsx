@@ -285,13 +285,13 @@ export function ContactPage({
               Discord · {text.community}
             </a>
             <a
-              href="https://github.com/RbtSwift/Pad2PS"
+              href="https://github.com/RbtSwift/Pad2PS-Controller"
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleExternalLink}
               className="text-zinc-300 hover:text-white"
             >
-              Pad2PS · {text.repo}
+              Pad2PS Controller · {text.repo}
             </a>
             <a
               href="https://github.com/RbtSwift/Pad2PS-Launcher"
@@ -301,6 +301,15 @@ export function ContactPage({
               className="text-zinc-300 hover:text-white"
             >
               Pad2PS Launcher · {text.repo}
+            </a>
+            <a
+              href="https://github.com/RbtSwift/Pad2PS-Connect"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleExternalLink}
+              className="text-zinc-300 hover:text-white"
+            >
+              Pad2PS Connect · {text.repo}
             </a>
           </div>
         </section>

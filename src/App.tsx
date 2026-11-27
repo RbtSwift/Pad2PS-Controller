@@ -1,5 +1,6 @@
 import {
   Activity,
+  ArrowLeft,
   ArrowLeftRight,
   BatteryCharging,
   BatteryLow,
@@ -19,7 +20,7 @@ import {
   VolumeX,
   Waves,
 } from 'lucide-react';
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {ComboHistoryBar} from './components/ComboHistoryBar';
 import {ComboLibraryDrawer} from './components/ComboLibraryDrawer';
 import {ContactPage} from './components/ContactPage';
@@ -28,6 +29,7 @@ import {DiagnosticsModal} from './components/DiagnosticsModal';
 import {DualShock2SVG} from './components/DualShock2SVG';
 import {EmulatorsModal} from './components/EmulatorsModal';
 import {ErrorBoundary} from './components/ErrorBoundary';
+import {HomePage} from './components/HomePage';
 import {InstallAppModal} from './components/InstallAppModal';
 import {LastPressedCard} from './components/LastPressedCard';
 import {OfflineIndicator} from './components/OfflineIndicator';
@@ -38,9 +40,9 @@ import {
   copyStylesAndVarsToWindow,
   PiPControllerPortal,
 } from './components/PiPControllerPortal';
+import {ProductPage} from './components/ProductPage';
 import {QuickReferencePanel} from './components/QuickReferencePanel';
 import {SessionStatsWidget} from './components/SessionStatsWidget';
-import {SiteFooter} from './components/SiteFooter';
 import {
   clampDeadzone,
   DEFAULT_DEADZONE,
@@ -69,7 +71,7 @@ import {
   NEON_THEMES,
 } from './data/themes';
 import {useGamepad} from './hooks/useGamepad';
-import {useIsInstalledApp} from './hooks/useIsInstalledApp';
+import {isNativePackagedApp, useIsInstalledApp} from './hooks/useIsInstalledApp';
 import {
   type BatteryDeviceInfo,
   fetchControllerBatteries,
@@ -86,12 +88,14 @@ const LAYOUT_STORAGE_KEY = 'ps2-pad-guide:console-layout';
 const CUSTOM_COMBOS_STORAGE_KEY = 'ps2-pad-guide:custom-combos';
 const LANG_STORAGE_KEY = 'pad2ps:lang';
 const REMAP_STORAGE_KEY = 'pad2ps:button-remap';
+const CONTROLLER_ROUTE = '/controller';
+const LAUNCHER_ROUTE = '/launcher';
+const CONNECT_ROUTE = '/connect';
 const TERMS_ROUTE = '/termos-de-uso';
 const CONTACT_ROUTE = '/contato-e-suporte';
 
-function isTermsRoute(pathname: string): boolean {
-  const normalized = pathname.replace(/\/+$/, '') || '/';
-  return normalized === TERMS_ROUTE;
+function normalizePathname(pathname: string): string {
+  return (pathname.replace(/\/+$/, '') || '/').toLowerCase();
 }
 
 function isContactRoute(pathname: string): boolean {
@@ -106,12 +110,12 @@ function getCurrentPathname(): string {
   return window.location.pathname || '/';
 }
 
-function buildRouteHref(targetPath: string): string {
+function buildRouteHref(targetPath: string, hash?: string): string {
   if (typeof window === 'undefined') {
-    return targetPath;
+    return hash ? `${targetPath}#${hash}` : targetPath;
   }
   const search = window.location.search || '';
-  return `${targetPath}${search}`;
+  return `${targetPath}${search}${hash ? `#${hash}` : ''}`;
 }
 
 const LAYOUT_OPTIONS: ConsoleLayout[] = ['ps1', 'ps2', 'ps3', 'psp', 'xbox', 'switch'];
@@ -481,12 +485,30 @@ function StandalonePiPView() {
   );
 }
 
-function MainApp() {
-  const [lang, setLang] = useState<AppLanguage>(loadLanguage);
+interface MainControllerAppProps {
+  lang: AppLanguage;
+  onChangeLang: (lang: AppLanguage) => void;
+  themeId: string;
+  onChangeTheme: (themeId: string) => void;
+  isApp: boolean;
+  isNativeApp: boolean;
+  onNavigate: (path: string, hash?: string) => void;
+  onOpenInstall: () => void;
+}
+
+function MainControllerApp({
+  lang,
+  onChangeLang,
+  themeId,
+  onChangeTheme,
+  isApp,
+  isNativeApp,
+  onNavigate,
+  onOpenInstall,
+}: MainControllerAppProps) {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(loadSoundPreference);
   const [customNames, setCustomNames] = useState<Record<string, string>>(loadCustomNames);
   const [deadzone, setDeadzone] = useState<number>(loadDeadzonePreference);
-  const [themeId, setThemeId] = useState<string>(loadThemeId);
   const [consoleLayout, setConsoleLayout] = useState<ConsoleLayout>(loadConsoleLayout);
   const [autoControllerLayout, setAutoControllerLayout] = useState<boolean>(() => {
     try { return window.localStorage.getItem('pad2ps:auto-controller-layout') !== 'false'; } catch { return true; }
@@ -503,14 +525,12 @@ function MainApp() {
   const [isDiagnosticsOpen, setIsDiagnosticsOpen] = useState<boolean>(false);
   const [isComboDrawerOpen, setIsComboDrawerOpen] = useState<boolean>(false);
   const [isEmulatorsOpen, setIsEmulatorsOpen] = useState<boolean>(false);
-  const [isInstallModalOpen, setIsInstallModalOpen] = useState<boolean>(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState<boolean>(false);
-  const [currentPath, setCurrentPath] = useState<string>(getCurrentPathname);
 
   useEffect(() => {
     let isMounted = true;
-    checkForAppUpdate('RbtSwift/Pad2PS', '1.0.6')
+    checkForAppUpdate('RbtSwift/Pad2PS-Controller', '1.0.6')
       .then((res) => {
         if (isMounted && res.hasUpdate) {
           setUpdateInfo(res);
@@ -539,7 +559,6 @@ function MainApp() {
   const [rumbleNotice, setRumbleNotice] = useState<string | null>(null);
 
   const t = getTranslations(lang);
-  const isApp = useIsInstalledApp();
   const isAndroidMobile = isAndroidCapacitor();
   const isPipActive = !isAndroidMobile && Boolean((pipWindow && !pipWindow.closed) || nativePiPActive);
   const [androidPanel, setAndroidPanel] = useState<'home' | 'reference' | 'metrics'>('home');
@@ -557,83 +576,9 @@ function MainApp() {
       window.removeEventListener('orientationchange', update);
     };
   }, [isAndroidMobile]);
-  const isTermsPage = isTermsRoute(currentPath);
-  const isContactPage = isContactRoute(currentPath);
-  const isInfoPage = isTermsPage || isContactPage;
-
-  useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-    const handlePopState = () => {
-      setCurrentPath(getCurrentPathname());
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  useEffect(() => {
-    if (typeof document === 'undefined') {
-      return;
-    }
-    const canonicalPath = currentPath.replace(/\/+$/, '') || '/';
-    const canonicalUrl = new URL(
-      canonicalPath,
-      'https://www.pad2ps.com.br'
-    ).toString();
-    const canonicalLink =
-      document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const openGraphUrl = document.querySelector<HTMLMetaElement>(
-      'meta[property="og:url"]'
-    );
-    if (canonicalLink) canonicalLink.href = canonicalUrl;
-    if (openGraphUrl) openGraphUrl.content = canonicalUrl;
-
-    if (isTermsPage) {
-      document.title =
-        lang === 'en'
-          ? 'Terms of Use and Privacy Policy — Pad2PS Ecosystem'
-          : 'Termos de Uso e Política de Privacidade — Ecossistema Pad2PS';
-    } else if (isContactPage) {
-      document.title =
-        lang === 'en'
-          ? 'Contact & Support — Pad2PS'
-          : 'Contato & Suporte — Pad2PS';
-    } else {
-      document.title =
-        lang === 'en'
-          ? 'Pad2PS — Visual X-Input to PlayStation Translator'
-          : 'Pad2PS — Tradutor Visual X-Input para PlayStation';
-    }
-  }, [currentPath, isTermsPage, isContactPage, lang]);
-
-  const navigateTo = (targetPath: string) => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-    const nextUrl = buildRouteHref(targetPath);
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', nextUrl);
-    }
-    setCurrentPath(targetPath);
-  };
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
-    } catch {
-      // Ignore storage errors
-    }
-  }, [lang]);
 
   useEffect(() => {
     const theme = getThemeById(themeId);
-    applyNeonThemeToDocument(theme);
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme.id);
-    } catch {
-      // Ignore storage errors
-    }
     if (pipWindow && !pipWindow.closed) {
       const root = pipWindow.document.documentElement;
       root.style.setProperty('--accent-color', theme.hex);
@@ -1123,11 +1068,25 @@ function MainApp() {
       ? getConsoleButtonDisplayName(PS2_BUTTON_MAP[remapTargetPsIndex], consoleLayout, lang)
       : null;
 
-  const homeHref = buildRouteHref('/');
+  const portalHref = buildRouteHref('/');
   const termsHref = buildRouteHref(TERMS_ROUTE);
   const contactHref = buildRouteHref(CONTACT_ROUTE);
 
-  if (isAndroidMobile && !isInfoPage) {
+  const handlePortalLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate('/');
+  };
+
+  if (isAndroidMobile) {
     const statusText = showActivatedStatus
       ? (lang === 'en' ? 'Connected' : 'Conectado')
       : (lang === 'en' ? 'Waiting for controller' : 'Aguardando controle');
@@ -1141,7 +1100,7 @@ function MainApp() {
     return (
       <div className="h-dvh w-full overflow-hidden bg-[#09090D] text-[#FAFAFA] flex flex-col" style={{paddingTop: 'env(safe-area-inset-top)'}}>
         <header className="shrink-0 flex items-center justify-between px-4 py-2 border-b border-white/10 bg-[#101015]/95">
-          <div className="flex items-center gap-2"><Pad2PSIcon className="w-9 h-9"/><span className="text-xl font-black tracking-tight">Pad<span style={{color:'var(--accent-color)'}}>2</span>PS</span></div>
+          <div className="flex items-center gap-2"><Pad2PSIcon className="w-9 h-9"/><span className="text-lg font-black tracking-tight">Pad<span style={{color:'var(--accent-color)'}}>2</span>PS <span className="text-xs font-semibold text-zinc-300">Controller</span></span></div>
           <div className="flex gap-2">
             <button type="button" onClick={() => { const idx = layouts.indexOf(consoleLayout); chooseLayout(layouts[(idx + 1) % layouts.length]); }} className="h-10 px-3 rounded-xl border border-white/10 bg-white/5 flex items-center gap-2 text-sm"><ArrowLeftRight className="w-4 h-4"/><span>{CONSOLE_META[consoleLayout].shortLabel}</span></button>
             <button type="button" aria-label={lang === 'en' ? 'Settings' : 'Configurações'} onClick={() => setAndroidSettingsOpen(true)} className="h-10 w-10 rounded-xl border border-white/10 bg-white/5 grid place-items-center"><Settings2 className="w-5 h-5"/></button>
@@ -1185,70 +1144,30 @@ function MainApp() {
         </nav>
 
         {androidSettingsOpen && <div className="fixed inset-0 z-[100] bg-black/70 flex items-end sm:items-center justify-center" onClick={(event) => { if (event.target === event.currentTarget) setAndroidSettingsOpen(false); }}><section className="w-full max-w-xl max-h-[88dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-white/10 bg-[#14141B] p-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]"><div className="flex items-center justify-between mb-5"><h2 className="text-lg font-bold">{lang === 'en' ? 'Settings' : 'Configurações'}</h2><button type="button" onClick={() => setAndroidSettingsOpen(false)} className="p-2 rounded-xl bg-white/5">×</button></div>
-          <h3 className="text-sm font-semibold mb-2">{lang === 'en' ? 'Color theme' : 'Tema de cor'}</h3><div className="flex gap-3 mb-5">{NEON_THEMES.map((theme) => <button key={theme.id} type="button" onClick={() => setThemeId(theme.id)} title={theme.name} aria-label={theme.name} className={`w-9 h-9 rounded-full border-2 ${themeId === theme.id ? 'border-white scale-110' : 'border-white/20'}`} style={{backgroundColor:theme.hex}}/>)}</div>
-          <div className="grid grid-cols-2 gap-3 mb-5"><div><h3 className="text-sm font-semibold mb-2">Idioma</h3><div className="flex rounded-xl bg-black/30 p-1"><button onClick={() => setLang('pt')} className={`flex-1 py-2 rounded-lg text-sm ${lang === 'pt' ? 'bg-white/10 text-white' : 'text-zinc-400'}`}>PT</button><button onClick={() => setLang('en')} className={`flex-1 py-2 rounded-lg text-sm ${lang === 'en' ? 'bg-white/10 text-white' : 'text-zinc-400'}`}>EN</button></div></div><div><h3 className="text-sm font-semibold mb-2">{lang === 'en' ? 'Sound' : 'Som'}</h3><button type="button" onClick={() => setSoundEnabled(!soundEnabled)} className="w-full py-2 rounded-xl bg-black/30 flex items-center justify-center gap-2 text-sm">{soundEnabled ? <Volume2 className="w-4 h-4"/> : <VolumeX className="w-4 h-4"/>}{soundEnabled ? (lang === 'en' ? 'On' : 'Ativado') : (lang === 'en' ? 'Off' : 'Desativado')}</button></div></div>
+          <h3 className="text-sm font-semibold mb-2">{lang === 'en' ? 'Color theme' : 'Tema de cor'}</h3><div className="flex gap-3 mb-5">{NEON_THEMES.map((theme) => <button key={theme.id} type="button" onClick={() => onChangeTheme(theme.id)} title={theme.name} aria-label={theme.name} className={`w-9 h-9 rounded-full border-2 ${themeId === theme.id ? 'border-white scale-110' : 'border-white/20'}`} style={{backgroundColor:theme.hex}}/>)}</div>
+          <div className="grid grid-cols-2 gap-3 mb-5"><div><h3 className="text-sm font-semibold mb-2">Idioma</h3><div className="flex rounded-xl bg-black/30 p-1"><button onClick={() => onChangeLang('pt')} className={`flex-1 py-2 rounded-lg text-sm ${lang === 'pt' ? 'bg-white/10 text-white' : 'text-zinc-400'}`}>PT</button><button onClick={() => onChangeLang('en')} className={`flex-1 py-2 rounded-lg text-sm ${lang === 'en' ? 'bg-white/10 text-white' : 'text-zinc-400'}`}>EN</button></div></div><div><h3 className="text-sm font-semibold mb-2">{lang === 'en' ? 'Sound' : 'Som'}</h3><button type="button" onClick={() => setSoundEnabled(!soundEnabled)} className="w-full py-2 rounded-xl bg-black/30 flex items-center justify-center gap-2 text-sm">{soundEnabled ? <Volume2 className="w-4 h-4"/> : <VolumeX className="w-4 h-4"/>}{soundEnabled ? (lang === 'en' ? 'On' : 'Ativado') : (lang === 'en' ? 'Off' : 'Desativado')}</button></div></div>
           <label className="block text-sm font-semibold mb-2">{t.deadzoneLabel}: {deadzone.toFixed(2)}</label><input type="range" min="0" max="0.5" step="0.01" value={deadzone} onChange={(event) => setDeadzone(clampDeadzone(Number(event.target.value)))} className="w-full accent-[var(--accent-color)] mb-5"/>
           <button type="button" onClick={() => {setIsRemapMode(true);setRemapTargetPsIndex(null);setAndroidSettingsOpen(false);}} className="w-full text-left py-3 border-t border-white/10 text-sm">{lang === 'en' ? 'Button remapping' : 'Mapeamento de botões'} <span className="float-right text-zinc-400">›</span></button>
           <div className="pt-3 border-t border-white/10 space-y-3">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-semibold">Pad2PS - {lang === 'en' ? 'Controller Guide' : 'Guia de Controle'}</p>
+                <p className="text-sm font-semibold">Pad2PS Controller</p>
                 <span className="text-[10px] text-emerald-400">v1.0.6 · 100% local</span>
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">{lang === 'en' ? 'No telemetry or data collection. Your control and calibration data stays on this device.' : 'Sem telemetria ou coleta de dados. Seus dados de controle e calibração permanecem neste dispositivo.'}</p>
             </div>
             <div className="flex flex-wrap gap-4 text-xs">
               <a href="https://www.pad2ps.com.br" target="_blank" rel="noreferrer" className="text-zinc-300">{lang === 'en' ? 'Official website' : 'Site oficial'}</a>
-              <a href="https://github.com/RbtSwift/Pad2PS" target="_blank" rel="noreferrer" className="text-zinc-300">GitHub</a>
-              <a href="https://github.com/RbtSwift/Pad2PS/issues" target="_blank" rel="noreferrer" className="text-zinc-300">GitHub Issues</a>
+              <a href="https://github.com/RbtSwift/Pad2PS-Controller" target="_blank" rel="noreferrer" className="text-zinc-300">GitHub</a>
+              <a href="https://github.com/RbtSwift/Pad2PS-Controller/issues" target="_blank" rel="noreferrer" className="text-zinc-300">GitHub Issues</a>
               <a href="https://discord.gg/TWfKNvGkcj" target="_blank" rel="noreferrer" className="text-zinc-300">Discord</a>
               <a href="mailto:contato@pad2ps.com.br" className="text-zinc-300">contato@pad2ps.com.br</a>
-              <a href={contactHref} onClick={(e) => {e.preventDefault();setAndroidSettingsOpen(false);navigateTo(CONTACT_ROUTE);}} className="text-zinc-300">{lang === 'en' ? 'Contact & Support' : 'Contato & Suporte'}</a>
-              <a href={termsHref} onClick={(e) => {e.preventDefault();setAndroidSettingsOpen(false);navigateTo(TERMS_ROUTE);}} className="text-zinc-300">{t.footerTermsButton}</a>
+              <a href={contactHref} onClick={(e) => {e.preventDefault();setAndroidSettingsOpen(false);onNavigate(CONTACT_ROUTE);}} className="text-zinc-300">{lang === 'en' ? 'Contact & Support' : 'Contato & Suporte'}</a>
+              <a href={termsHref} onClick={(e) => {e.preventDefault();setAndroidSettingsOpen(false);onNavigate(TERMS_ROUTE);}} className="text-zinc-300">{t.footerTermsButton}</a>
             </div>
           </div>
         </section></div>}
       </div>
-    );
-  }
-
-  if (isContactPage) {
-    return (
-      <>
-        <ContactPage
-          lang={lang}
-          isApp={isApp}
-          homeHref={homeHref}
-          onNavigateHome={() => navigateTo('/')}
-        />
-        <OfflineIndicator t={t} />
-      </>
-    );
-  }
-
-  if (isTermsPage) {
-    return (
-      <>
-        <TermsPage
-          lang={lang}
-          onChangeLang={setLang}
-          themeId={themeId}
-          onChangeTheme={setThemeId}
-          t={t}
-          isApp={isApp}
-          homeHref={homeHref}
-          onNavigateHome={() => navigateTo('/')}
-          onOpenInstall={() => setIsInstallModalOpen(true)}
-        />
-        <InstallAppModal
-          isOpen={!isApp && isInstallModalOpen}
-          onClose={() => setIsInstallModalOpen(false)}
-          isApp={isApp}
-          lang={lang}
-          t={t}
-        />
-        <OfflineIndicator t={t} />
-      </>
     );
   }
 
@@ -1261,9 +1180,34 @@ function MainApp() {
             isCompact ? 'bg-[#121216]/85 backdrop-blur-md px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border' : ''
           }`}
         >
-          <Pad2PSLogo compact={isCompact} isApp={isApp} t={t} />
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            {!isNativeApp && !isCompact && (
+              <a
+                href={portalHref}
+                onClick={handlePortalLinkClick}
+                title={lang === 'en' ? 'Back to Pad2PS Portal' : 'Voltar ao Portal Pad2PS'}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-[#121216] px-2.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white whitespace-nowrap"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 text-[var(--accent-color)]" />
+                <span className="hidden sm:inline">
+                  {lang === 'en' ? 'Pad2PS Portal' : 'Portal Pad2PS'}
+                </span>
+              </a>
+            )}
+            <Pad2PSLogo compact={isCompact} isApp={isApp} t={t} />
+          </div>
 
-          {!isApp && <button type="button" onClick={() => setIsInstallModalOpen(true)} title={t.installAppTitle} className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-pink-300/60 bg-gradient-to-r from-fuchsia-500/25 to-pink-500/15 px-2.5 py-1.5 text-[11px] font-extrabold text-pink-50 shadow-[0_0_18px_rgba(236,72,153,.16)] transition hover:border-pink-200 hover:from-fuchsia-500/40 hover:to-pink-500/30 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-xs"><Download className="h-3.5 w-3.5 text-pink-200 sm:h-4 sm:w-4"/><span>{t.installApp}</span></button>}
+          {!isApp && (
+            <button
+              type="button"
+              onClick={onOpenInstall}
+              title={t.installAppTitle}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-pink-300/60 bg-gradient-to-r from-fuchsia-500/25 to-pink-500/15 px-2.5 py-1.5 text-[11px] font-extrabold text-pink-50 shadow-[0_0_18px_rgba(236,72,153,.16)] transition hover:border-pink-200 hover:from-fuchsia-500/40 hover:to-pink-500/30 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-xs cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5 text-pink-200 sm:h-4 sm:w-4" />
+              <span>{t.installApp}</span>
+            </button>
+          )}
 
           <div className="flex flex-1 flex-wrap items-center justify-end gap-1 sm:gap-2 lg:gap-3 min-w-0 max-w-full">
             {/* Live Connection Status + Inline Custom Name Editor */}
@@ -1360,7 +1304,7 @@ function MainApp() {
                   <button
                     key={theme.id}
                     type="button"
-                    onClick={() => setThemeId(theme.id)}
+                    onClick={() => onChangeTheme(theme.id)}
                     title={theme.name}
                     aria-label={theme.name}
                     aria-pressed={selected}
@@ -1390,7 +1334,7 @@ function MainApp() {
                   <button
                     key={code}
                     type="button"
-                    onClick={() => setLang(code)}
+                    onClick={() => onChangeLang(code)}
                     aria-pressed={active}
                     className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md font-semibold uppercase transition-colors cursor-pointer ${
                       active ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
@@ -1943,9 +1887,9 @@ function MainApp() {
           )}
         </main>
 
-        {/* Bottom Bar */}
+        {/* Bottom Bar (Clean Command History only — institutional footer moved to Portal Home) */}
         {!isCompact && (
-          <footer className="w-full shrink-0 flex flex-col gap-1.5 sm:gap-2">
+          <footer className="w-full shrink-0">
             <ComboHistoryBar
               history={comboHistory}
               controllerName={effectiveControllerName}
@@ -1955,18 +1899,6 @@ function MainApp() {
               t={t}
               onClear={clearHistory}
             />
-            {!isPipActive && (
-              <SiteFooter
-                t={t}
-                lang={lang}
-                isApp={isApp}
-                termsHref={termsHref}
-                contactHref={contactHref}
-                onNavigateTerms={() => navigateTo(TERMS_ROUTE)}
-                onNavigateContact={() => navigateTo(CONTACT_ROUTE)}
-                onOpenInstall={() => setIsInstallModalOpen(true)}
-              />
-            )}
           </footer>
         )}
       </div>
@@ -2068,21 +2000,206 @@ function MainApp() {
           setIsUpdateModalOpen(true);
         }}
       />
+      <UpdateModal
+        isOpen={isUpdateModalOpen}
+        onClose={() => setIsUpdateModalOpen(false)}
+        updateInfo={updateInfo}
+        appName="Pad2PS Controller"
+      />
+    </div>
+  );
+}
+
+function AppRouter() {
+  const [lang, setLang] = useState<AppLanguage>(loadLanguage);
+  const [themeId, setThemeId] = useState<string>(loadThemeId);
+  const [currentPath, setCurrentPath] = useState<string>(getCurrentPathname);
+  const [isInstallModalOpen, setIsInstallModalOpen] = useState<boolean>(false);
+
+  const isApp = useIsInstalledApp();
+  const isNativeApp = isNativePackagedApp();
+  const t = getTranslations(lang);
+  const normalizedPath = normalizePathname(currentPath);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [lang]);
+
+  useEffect(() => {
+    const theme = getThemeById(themeId);
+    applyNeonThemeToDocument(theme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme.id);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [themeId]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const handlePopState = () => {
+      setCurrentPath(getCurrentPathname());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    const effectivePath = isNativeApp && normalizedPath === '/' ? CONTROLLER_ROUTE : normalizedPath;
+    const canonicalUrl = new URL(
+      effectivePath,
+      'https://www.pad2ps.com.br'
+    ).toString();
+    const canonicalLink =
+      document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const openGraphUrl = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:url"]'
+    );
+    if (canonicalLink) canonicalLink.href = canonicalUrl;
+    if (openGraphUrl) openGraphUrl.content = canonicalUrl;
+
+    if (normalizedPath === TERMS_ROUTE) {
+      document.title =
+        lang === 'en'
+          ? 'Terms of Use and Privacy Policy — Pad2PS Ecosystem'
+          : 'Termos de Uso e Política de Privacidade — Ecossistema Pad2PS';
+    } else if (normalizedPath === CONTACT_ROUTE) {
+      document.title =
+        lang === 'en'
+          ? 'Contact & Support — Pad2PS'
+          : 'Contato & Suporte — Pad2PS';
+    } else if (!isNativeApp && normalizedPath === LAUNCHER_ROUTE) {
+      document.title =
+        lang === 'en'
+          ? 'Pad2PS Launcher — Console-Style Game Hub'
+          : 'Pad2PS Launcher — Central de Jogos Estilo Console';
+    } else if (!isNativeApp && normalizedPath === CONNECT_ROUTE) {
+      document.title =
+        lang === 'en'
+          ? 'Pad2PS Connect — Local PC & Android Integration'
+          : 'Pad2PS Connect — Integração Local PC e Android';
+    } else if (isNativeApp || normalizedPath === CONTROLLER_ROUTE) {
+      document.title =
+        lang === 'en'
+          ? 'Pad2PS Controller — Visual X-Input to PlayStation Translator'
+          : 'Pad2PS Controller — Tradutor Visual X-Input para PlayStation';
+    } else {
+      document.title =
+        lang === 'en'
+          ? 'Pad2PS — Free Open-Source Gaming & Controller Ecosystem'
+          : 'Pad2PS — Ecossistema Gratuito Open-Source para Controles e Jogos';
+    }
+  }, [normalizedPath, isNativeApp, lang]);
+
+  const navigateTo = (targetPath: string, hash?: string) => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const nextUrl = buildRouteHref(targetPath, hash);
+    if (window.location.pathname !== targetPath || Boolean(hash)) {
+      window.history.pushState({}, '', nextUrl);
+    }
+    setCurrentPath(targetPath);
+
+    if (hash) {
+      window.setTimeout(() => {
+        const el = document.getElementById(hash);
+        el?.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }, 40);
+    }
+  };
+
+  const controllerHomeHref = buildRouteHref(isNativeApp ? CONTROLLER_ROUTE : '/');
+
+  let content: React.ReactNode;
+
+  if (normalizedPath === CONTACT_ROUTE) {
+    content = (
+      <ContactPage
+        lang={lang}
+        isApp={isApp}
+        homeHref={controllerHomeHref}
+        onNavigateHome={() => navigateTo(isNativeApp ? CONTROLLER_ROUTE : '/')}
+      />
+    );
+  } else if (normalizedPath === TERMS_ROUTE) {
+    content = (
+      <TermsPage
+        lang={lang}
+        onChangeLang={setLang}
+        themeId={themeId}
+        onChangeTheme={setThemeId}
+        t={t}
+        isApp={isApp}
+        homeHref={controllerHomeHref}
+        onNavigateHome={() => navigateTo(isNativeApp ? CONTROLLER_ROUTE : '/')}
+        onOpenInstall={() => setIsInstallModalOpen(true)}
+      />
+    );
+  } else if (isNativeApp || normalizedPath === CONTROLLER_ROUTE) {
+    // Electron Desktop, Capacitor Android, or Browser /controller opens directly into Pad2PS Controller
+    content = (
+      <MainControllerApp
+        lang={lang}
+        onChangeLang={setLang}
+        themeId={themeId}
+        onChangeTheme={setThemeId}
+        isApp={isApp}
+        isNativeApp={isNativeApp}
+        onNavigate={navigateTo}
+        onOpenInstall={() => setIsInstallModalOpen(true)}
+      />
+    );
+  } else if (normalizedPath === LAUNCHER_ROUTE) {
+    content = (
+      <ProductPage
+        productId="launcher"
+        lang={lang}
+        onChangeLang={setLang}
+        onNavigate={navigateTo}
+      />
+    );
+  } else if (normalizedPath === CONNECT_ROUTE) {
+    content = (
+      <ProductPage
+        productId="connect"
+        lang={lang}
+        onChangeLang={setLang}
+        onNavigate={navigateTo}
+      />
+    );
+  } else {
+    content = (
+      <HomePage
+        lang={lang}
+        onChangeLang={setLang}
+        onNavigate={navigateTo}
+      />
+    );
+  }
+
+  return (
+    <>
+      {content}
       <InstallAppModal
         isOpen={!isApp && isInstallModalOpen}
         onClose={() => setIsInstallModalOpen(false)}
         isApp={isApp}
         lang={lang}
         t={t}
-      />
-      <UpdateModal
-        isOpen={isUpdateModalOpen}
-        onClose={() => setIsUpdateModalOpen(false)}
-        updateInfo={updateInfo}
-        appName="Pad2PS"
+        onNavigatePortal={() => navigateTo('/')}
       />
       <OfflineIndicator t={t} />
-    </div>
+    </>
   );
 }
 
@@ -2094,7 +2211,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      {isPiPWindow ? <StandalonePiPView /> : <MainApp />}
+      {isPiPWindow ? <StandalonePiPView /> : <AppRouter />}
     </ErrorBoundary>
   );
 }

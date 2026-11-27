@@ -1,7 +1,18 @@
 {
+  "headers": [
+    {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|assets/|\\.well-known/|sw\\.js|manifest\\.json|robots\\.txt|sitemap\\.xml|gamecontrollerdb\\.txt|icon-.*|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]

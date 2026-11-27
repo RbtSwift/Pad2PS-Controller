@@ -561,10 +561,10 @@ export function SettingsPanel({
           </div>
 
           <div className="flex flex-wrap items-center gap-4 border-t pt-2 text-[11px]" style={{borderColor: 'rgba(var(--accent-rgb), 0.12)'}}>
-            <button type="button" onClick={() => openOfficialLink('https://github.com/RbtSwift/Pad2PS')} className="inline-flex items-center gap-1.5 text-[#A1A1AA] hover:text-white cursor-pointer">
+            <button type="button" onClick={() => openOfficialLink('https://github.com/RbtSwift/Pad2PS-Controller')} className="inline-flex items-center gap-1.5 text-[#A1A1AA] hover:text-white cursor-pointer">
               <Github className="w-3.5 h-3.5" /> GitHub
             </button>
-            <button type="button" onClick={() => openOfficialLink('https://github.com/RbtSwift/Pad2PS/issues')} className="text-[#A1A1AA] hover:text-white cursor-pointer">
+            <button type="button" onClick={() => openOfficialLink('https://github.com/RbtSwift/Pad2PS-Controller/issues')} className="text-[#A1A1AA] hover:text-white cursor-pointer">
               {lang === 'en' ? 'GitHub Issues' : 'GitHub Issues'}
             </button>
             <button type="button" onClick={() => openOfficialLink('https://discord.gg/TWfKNvGkcj')} className="text-[#A1A1AA] hover:text-white cursor-pointer">
@@ -588,7 +588,7 @@ export function SettingsPanel({
                 setIsCheckingUpdate(true);
                 setUpdateMessage(null);
                 try {
-                  const res = await checkForAppUpdate('RbtSwift/Pad2PS', '1.0.6');
+                  const res = await checkForAppUpdate('RbtSwift/Pad2PS-Controller', '1.0.6');
                   if (res.hasUpdate && onOpenUpdateModal) {
                     onOpenUpdateModal(res);
                   } else if (res.error) {
