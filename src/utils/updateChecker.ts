@@ -60,7 +60,7 @@ export async function checkForAppUpdate(
     | 'RbtSwift/Pad2PS-Controller'
     | 'RbtSwift/Pad2PS-Launcher'
     | 'RbtSwift/Pad2PS-Connect',
-  currentVersion = '1.0.6'
+  currentVersion = '1.0.7'
 ): Promise<UpdateCheckResult> {
   try {
     const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {

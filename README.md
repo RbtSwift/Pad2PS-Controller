@@ -1,4 +1,4 @@
-# 🎮 Pad2PS Controller (`v1.0.6`)
+# 🎮 Pad2PS Controller (`v1.0.7`)
 
 Tradutor visual em tempo real e suíte avançada de diagnóstico de controles para **Web**, **PC (Linux/Windows)** e **Android** — o módulo de controle do ecossistema **Pad2PS**.
 

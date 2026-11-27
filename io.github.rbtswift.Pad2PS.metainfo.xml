@@ -21,6 +21,11 @@
   </developer>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.0.7" date="2026-11-27">
+      <description>
+        <p>Aplicativo renomeado para Pad2PS Controller, com novo repositório oficial, logos do ecossistema no portal e APK/AAB assinados com a keystore compartilhada.</p>
+      </description>
+    </release>
     <release version="1.0.6" date="2026-11-20">
       <description>
         <p>Adiciona a seção Sobre &amp; Legal integrada ao app e suporte a changelogs no repositório APT.</p>

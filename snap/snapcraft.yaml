@@ -1,6 +1,6 @@
 name: pad2ps
 base: core24
-version: '1.0.6'
+version: '1.0.7'
 summary: Pad2PS Controller — tradutor visual e diagnosticador de controles
 description: |
   Pad2PS Controller traduz entradas de controles em tempo real e oferece ferramentas de
@@ -16,9 +16,9 @@ platforms:
 parts:
   pad2ps:
     plugin: nil
-    source: https://github.com/RbtSwift/Pad2PS-Controller/releases/download/v1.0.6/Pad2PS-1.0.6-x86_64.tar.gz
+    source: https://github.com/RbtSwift/Pad2PS-Controller/releases/download/v1.0.7/Pad2PS-1.0.7-x86_64.tar.gz
     source-type: tar
-    source-checksum: sha256/a3d1e65204090647ca4d6a3560cb51af3dfec231f8c535898c149d926f3efef8
+    source-checksum: sha256/5ed93482f15919eecee4a592275e5032900ac3f0acd119e5d0ceb1b1c5544404
     override-build: |
       install -d "$CRAFT_PART_INSTALL/opt/Pad2PS"
       cp -a linux-unpacked/. "$CRAFT_PART_INSTALL/opt/Pad2PS/"

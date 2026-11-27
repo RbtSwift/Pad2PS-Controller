@@ -1,5 +1,5 @@
 pkgname=pad2ps
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=1
 pkgdesc='Pad2PS Controller — visual controller translator and diagnostic tool'
 arch=('x86_64')
@@ -37,8 +37,8 @@ source=(
   "icon.png::https://raw.githubusercontent.com/RbtSwift/Pad2PS-Controller/v${pkgver}/desktop/icon.png"
 )
 sha256sums=(
-  'a3d1e65204090647ca4d6a3560cb51af3dfec231f8c535898c149d926f3efef8'
-  '738debfa4806ecf8e485c89a6c26b545c9e7e54c95820d92f7cc7f678065bca7'
+  '5ed93482f15919eecee4a592275e5032900ac3f0acd119e5d0ceb1b1c5544404'
+  '03487273265fe9acd99b2783c1ce2ae894d750497aa647ef80a43ff0290d34f0'
   'c7a00744076ded68233a59c3a211b7440ef3bce3293eec4c9baf3d3e43786da6'
 )
 

@@ -530,7 +530,7 @@ function MainControllerApp({
 
   useEffect(() => {
     let isMounted = true;
-    checkForAppUpdate('RbtSwift/Pad2PS-Controller', '1.0.6')
+    checkForAppUpdate('RbtSwift/Pad2PS-Controller', '1.0.7')
       .then((res) => {
         if (isMounted && res.hasUpdate) {
           setUpdateInfo(res);
@@ -1152,7 +1152,7 @@ function MainControllerApp({
             <div>
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-semibold">Pad2PS Controller</p>
-                <span className="text-[10px] text-emerald-400">v1.0.6 · 100% local</span>
+                <span className="text-[10px] text-emerald-400">v1.0.7 · 100% local</span>
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">{lang === 'en' ? 'No telemetry or data collection. Your control and calibration data stays on this device.' : 'Sem telemetria ou coleta de dados. Seus dados de controle e calibração permanecem neste dispositivo.'}</p>
             </div>
