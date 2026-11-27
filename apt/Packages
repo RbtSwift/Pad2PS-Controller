@@ -1,19 +1,19 @@
 Package: pad2ps
-Version: 1.0.6
+Version: 1.0.7
 Architecture: amd64
 Maintainer: Pad2PS (Ravi Rosa) <pad2ps@eusolravi.com.br>
-Installed-Size: 281529
+Installed-Size: 281909
 Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
 Recommends: libappindicator3-1
-Filename: Pad2PS-1.0.6-amd64.deb
-Size: 101799880
-MD5sum: b7df05659a3a6cc634ae8b24ac821b0b
-SHA1: ff7f695d2fa7052b3e8dace644df50ac709a6e40
-SHA256: cddb743b3ae9c3a2884bad7237d8ae19ddca2537c14c0b09d83711bdba4d93d1
+Filename: Pad2PS-1.0.7-amd64.deb
+Size: 102122288
+MD5sum: c21037e5a3633d7a003b296b1da024a8
+SHA1: 1e1634dc5675b8f9844348a03cccc053894f6771
+SHA256: 8128489e2fb8727b12b686980b0af4c9d4d3d7840ce9531660106f0c34bc4e46
 Section: default
 Priority: optional
-Homepage: https://github.com/RbtSwift/Pad2PS
-Description: Tradutor visual e diagnosticador de controles para PC
+Homepage: https://github.com/RbtSwift/Pad2PS-Controller
+Description: Pad2PS Controller — tradutor visual e diagnosticador de controles para PC
   Tradutor visual em tempo real e suíte de diagnóstico de controles (DualSense, DualShock, Xbox, Switch, GameSir) com leitura de bateria e janela flutuante Always-on-Top.
 License: MIT
 Vendor: Pad2PS

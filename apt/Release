@@ -1,14 +1,14 @@
 Origin: RbtSwift Pad2PS
 Label: RbtSwift Pad2PS
 Suite: stable
-Version: 1.0.6
+Version: 1.0.7
 Codename: stable
-Date: Fri, 20 Nov 2026 07:03:14 +0000
+Date: Fri, 27 Nov 2026 06:34:37 +0000
 Architectures: amd64
 Components: main
 Description: Official Pad2PS APT repository
-Changelogs: https://rbtswift.github.io/Pad2PS/apt/changelogs/@CHANGEPATH@
+Changelogs: https://rbtswift.github.io/Pad2PS-Controller/apt/changelogs/@CHANGEPATH@
 Acquire-By-Hash: no
 SHA256:
- 0b886b761855b27f3b8e3d9de65fa88908b22104fe04080a02dcdd6a6a4f87e3 833 Packages
- f6bd9ad7ac51aeaa2a2dbecdb7ef3e55944e3d4d0daa309e063efa04d59a5388 579 Packages.gz
+ 870d77c2d989652a9d9a6865daecf87e785433957fe1216e04fd7a32ffbadda2 866 Packages
+ e53d51bfd20acab1ba03d35830663d3ef4add80865959cf7f29c2e90641a7397 604 Packages.gz
