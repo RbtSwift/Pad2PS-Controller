@@ -250,10 +250,10 @@ export const ECOSYSTEM_APPS: Record<EcosystemAppId, EcosystemAppMeta> = {
     releasesUrl: 'https://github.com/RbtSwift/Pad2PS-Dock/releases',
     issuesUrl: 'https://github.com/RbtSwift/Pad2PS-Dock/issues',
     obtainiumUrl: '',
-    platforms: ['Linux', 'GNOME'],
+    platforms: ['GNOME Shell 45+', 'Wayland', 'X11'],
     badge: {
-      pt: 'Dock & Menu',
-      en: 'Dock & Menu',
+      pt: 'Linux · GNOME',
+      en: 'Linux · GNOME',
     },
     tagline: {
       pt: 'Dock modular para GNOME Shell com menus no estilo Windows, macOS e GNOME.',
