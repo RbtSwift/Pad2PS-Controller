@@ -105,6 +105,27 @@ function isContactRoute(pathname: string): boolean {
   return normalized === CONTACT_ROUTE;
 }
 
+const SITE_FAVICON_HREF = '/logos/pad2ps-logo.svg?v=3';
+const CONTROLLER_FAVICON_HREF = '/icon-192.svg?v=2';
+
+/** Portal usa a logo do Pad2PS Site; o app em /controller usa o icone do Controller. */
+function applyFavicon(href: string): void {
+  if (typeof document === 'undefined') {
+    return;
+  }
+  let link = document.getElementById('pad2ps-favicon') as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement('link');
+    link.id = 'pad2ps-favicon';
+    link.rel = 'icon';
+    link.type = 'image/svg+xml';
+    document.head.appendChild(link);
+  }
+  if (link.getAttribute('href') !== href) {
+    link.setAttribute('href', href);
+  }
+}
+
 function getCurrentPathname(): string {
   if (typeof window === 'undefined') {
     return '/';
@@ -2106,6 +2127,12 @@ function AppRouter() {
           : 'Pad2PS — Ecossistema Gratuito Open-Source para Controles e Jogos';
     }
   }, [normalizedPath, isNativeApp, lang]);
+
+  useEffect(() => {
+    applyFavicon(
+      isNativeApp || normalizedPath === CONTROLLER_ROUTE ? CONTROLLER_FAVICON_HREF : SITE_FAVICON_HREF
+    );
+  }, [normalizedPath, isNativeApp]);
 
   const navigateTo = (targetPath: string, hash?: string) => {
     if (typeof window === 'undefined') {
