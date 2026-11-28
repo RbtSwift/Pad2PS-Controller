@@ -31,8 +31,11 @@ Ele faz parte da suíte gratuita e open-source **Pad2PS**, junto de:
 - **[Pad2PS Connect](https://github.com/RbtSwift/Pad2PS-Connect)** — integração local entre PC e Android.
 - **[Pad2PS Dock](https://github.com/RbtSwift/Pad2PS-Dock)** — dock modular para GNOME Shell.
 
-Portal oficial: **[pad2ps.com.br](https://pad2ps.com.br)** · App ID Android: `io.github.rbtswift.Pad2PS`
-(mantido entre versões para preservar atualizações e dados locais).
+Portal oficial: **[pad2ps.com.br](https://pad2ps.com.br)** — a aplicação web do Controller roda em
+**[pad2ps.com.br/controller](https://pad2ps.com.br/controller)** e o código do portal fica em
+[RbtSwift/Pad2PS-Site](https://github.com/RbtSwift/Pad2PS-Site).
+
+App ID Android: `io.github.rbtswift.Pad2PS` (mantido entre versões para preservar atualizações e dados locais).
 
 ### Principais recursos
 
@@ -130,6 +133,9 @@ It is part of the free, open-source **Pad2PS** suite, alongside:
 - **[Pad2PS Dock](https://github.com/RbtSwift/Pad2PS-Dock)** — modular GNOME Shell dock.
 
 Official portal: **[pad2ps.com.br](https://pad2ps.com.br)** · Android App ID: `io.github.rbtswift.Pad2PS`
+
+The portal source lives in [RbtSwift/Pad2PS-Site](https://github.com/RbtSwift/Pad2PS-Site); the Controller
+web app is served at [pad2ps.com.br/controller](https://pad2ps.com.br/controller).
 (kept stable so updates and local data survive).
 
 ### Highlights

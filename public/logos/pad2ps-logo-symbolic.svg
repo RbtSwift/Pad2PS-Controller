@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Pad2PS Pad2Ps symbolic"><g color="currentColor">
+<!-- bold P monogram with a small three-node network: ecosystem hub -->
+<path d="M173 357V156h108c58 0 91 32 91 82s-33 82-91 82h-55v37z" fill="currentColor" opacity=".3" transform="translate(0 10)"/>
+<path d="M164 348V147h108c58 0 91 32 91 82s-33 82-91 82h-55v37z" fill="currentColor"/>
+<path d="M217 259h49c20 0 31-10 31-30s-11-30-31-30h-49z" fill="currentColor"/>
+<path d="M315 251c23 0 37 12 47 29m-47-29c23 0 37-12 47-29" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+<circle cx="378" cy="222" r="13" fill="currentColor"/><circle cx="378" cy="280" r="13" fill="currentColor"/>
+</g></svg>
