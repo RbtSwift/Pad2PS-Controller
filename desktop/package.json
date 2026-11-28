@@ -1,7 +1,7 @@
 {
   "name": "pad2ps",
   "private": true,
-  "version": "1.0.7",
+  "version": "1.0.8",
   "main": "electron-main.cjs",
   "description": "Pad2PS Controller — tradutor visual e diagnosticador avançado de controles (PS1, PS2, PS3, PSP, Xbox e Switch)",
   "author": {

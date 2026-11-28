@@ -6,7 +6,7 @@
 
 **Tradutor visual em tempo real e suíte de diagnóstico de controles para Web, Linux, Windows e Android.**
 
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.7-EC4899?style=flat-square)](https://github.com/RbtSwift/Pad2PS-Controller/releases/latest)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.8-EC4899?style=flat-square)](https://github.com/RbtSwift/Pad2PS-Controller/releases/latest)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-A855F7?style=flat-square)](LICENSE)
 [![Plataformas](https://img.shields.io/badge/plataformas-Web%20%C2%B7%20Linux%20%C2%B7%20Windows%20%C2%B7%20Android-121218?style=flat-square)](#-português)
 [![Portal](https://img.shields.io/badge/portal-pad2ps.com.br-F472B6?style=flat-square)](https://pad2ps.com.br/controller)

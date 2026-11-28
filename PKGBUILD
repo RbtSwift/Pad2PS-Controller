@@ -1,5 +1,5 @@
 pkgname=pad2ps
-pkgver=1.0.7
+pkgver=1.0.8
 pkgrel=1
 pkgdesc='Pad2PS Controller — visual controller translator and diagnostic tool'
 arch=('x86_64')
