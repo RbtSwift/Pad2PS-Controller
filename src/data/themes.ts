@@ -1,5 +1,3 @@
-import {buildPad2PSFaviconDataUri} from '../components/Pad2PSLogo';
-
 export interface NeonTheme {
   id: string;
   name: string;
@@ -57,15 +55,4 @@ export function applyNeonThemeToDocument(theme: NeonTheme): void {
     '--accent-glow',
     `0 0 18px rgba(${theme.rgb}, 0.42), 0 0 4px rgba(${theme.rgb}, 0.55)`
   );
-
-  const faviconHref = buildPad2PSFaviconDataUri(theme.hex);
-  let link = document.getElementById('pad2ps-favicon') as HTMLLinkElement | null;
-  if (!link) {
-    link = document.createElement('link');
-    link.id = 'pad2ps-favicon';
-    link.rel = 'icon';
-    link.type = 'image/svg+xml';
-    document.head.appendChild(link);
-  }
-  link.href = faviconHref;
 }
